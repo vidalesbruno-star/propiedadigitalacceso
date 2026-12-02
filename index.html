@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propiedad Digital — Sistema Operativo para Crear y Vender Activos Digitales</title>
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            canvas: 'var(--canvas)',
+            tray: 'var(--tray)',
+            inverse: 'var(--inverse)',
+            'inverse-hover': 'var(--inverse-hover)',
+            subtle: 'var(--subtle)',
+            surface: 'var(--surface)',
+            field: 'var(--field)',
+            control: 'var(--control)',
+            'control-hover': 'var(--control-hover)',
+            'field-line': 'var(--field-line)',
+            raised: 'var(--raised)',
+            floating: 'var(--floating)',
+            hover: 'var(--hover)',
+            fg: 'var(--fg)',
+            'fg-muted': 'var(--fg-muted)',
+            'fg-subtle': 'var(--fg-subtle)',
+            'fg-inverse': 'var(--fg-inverse)',
+            'line-focus': 'var(--line-focus)',
+            'line-strong': 'var(--line-strong)',
+            line: 'var(--line)',
+            primary: 'var(--primary)',
+            'primary-hover': 'var(--primary-hover)',
+            'primary-foreground': 'var(--primary-foreground)',
+            'primary-subtle': 'var(--primary-subtle)',
+            danger: 'var(--danger)',
+            'danger-fg': 'var(--danger-fg)',
+            'danger-subtle': 'var(--danger-subtle)',
+            success: 'var(--success)',
+            'success-fg': 'var(--success-fg)',
+            'success-subtle': 'var(--success-subtle)'
+          },
+          fontFamily: {
+            sans: ['"InterVariable"', '"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"InterDisplay"', '"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"DM Mono"', 'ui-monospace', 'monospace']
+          },
+          borderRadius: {
+            xs: '3px',
+            sm: '5px',
+            md: '6px',
+            lg: '8px',
+            xl: '10px',
+            '2xl': '13px',
+            '3xl': '19px',
+            button: '8px',
+            'button-sm': '6px'
+          },
+          boxShadow: {
+            xs: 'var(--ds-shadow-xs)',
+            field: 'var(--ds-shadow-field)',
+            control: 'var(--ds-shadow-control)',
+            button: 'var(--ds-shadow-button)',
+            primary: 'var(--ds-shadow-primary)',
+            sm: 'var(--ds-shadow-sm)',
+            md: 'var(--ds-shadow-md)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --canvas: #F5F5F5;
+      --inverse: #0A0A0A;
+      --inverse-hover: #1B1B1B;
+      --subtle: #FAFAFA;
+      --tray: #E5E5E5;
+      --surface: #FFFFFF;
+      --raised: #FFFFFF;
+      --floating: #FFFFFF;
+      --field: #FFFFFF;
+      --control: #FFFFFF;
+      --control-hover: #FAFAFA;
+      --field-line: #E5E5E5;
+      --hover: rgb(10 10 10 / 0.04);
+      --fg: #0A0A0A;
+      --fg-muted: #525252;
+      --fg-subtle: #A1A1A1;
+      --fg-inverse: #FFFFFF;
+      --line-focus: #0A0A0A;
+      --line-strong: #D4D4D4;
+      --line: #E5E5E5;
+      --primary: #000000;
+      --primary-hover: #121212;
+      --primary-foreground: #FFFFFF;
+      --primary-subtle: rgb(0 0 0 / 0.08);
+      --danger: #FB2C36;
+      --danger-fg: #82181A;
+      --danger-subtle: #FEF2F2;
+      --success: #00C950;
+      --success-fg: #0D542B;
+      --success-subtle: #F0FDF4;
+      --ds-shadow-xs: 0 0.5px 1px 0px rgb(0 0 0 / 0.088);
+      --ds-shadow-sm: 0 1px 2px 0px rgb(0 0 0 / 0.1);
+      --ds-shadow-md: 0 4px 8px 0px rgb(0 0 0 / 0.175);
+      --ds-shadow-field: 0 0.5px 1px 0px rgb(0 0 0 / 0.088);
+      --ds-shadow-control: 0 0.5px 1px 0px rgb(0 0 0 / 0.088);
+      --ds-shadow-button: 0 0 0 1px rgb(10 10 10 / 0.08), 0 1px 2px 0 rgb(10 10 10 / 0.12);
+      --ds-shadow-primary: inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 0 0 1px #000000, 0 1px 2px 0 rgb(10 10 10 / 0.24), 0 3px 6px -2px rgb(10 10 10 / 0.2);
+    }
+
+    html.dark {
+      --canvas: #171717;
+      --inverse: #FFFFFF;
+      --inverse-hover: #EEEEEE;
+      --subtle: #202020;
+      --tray: #171717;
+      --surface: #252525;
+      --raised: #2C2C2C;
+      --floating: #343434;
+      --field: #1E1E1E;
+      --control: #2C2C2C;
+      --control-hover: #343434;
+      --field-line: transparent;
+      --hover: rgb(255 255 255 / 0.06);
+      --fg: #FFFFFF;
+      --fg-muted: #A1A1A1;
+      --fg-subtle: #737373;
+      --fg-inverse: #0A0A0A;
+      --line-focus: #FFFFFF;
+      --line-strong: rgb(255 255 255 / 0.18);
+      --line: rgb(255 255 255 / 0.08);
+      --primary: #F2F2F2;
+      --primary-hover: #E2E2E2;
+      --primary-foreground: #0A0A0A;
+      --primary-subtle: rgb(242 242 242 / 0.1);
+      --danger: #FB2C36;
+      --danger-fg: #FFC9C9;
+      --danger-subtle: rgb(251 44 54 / 0.16);
+      --success: #00C950;
+      --success-fg: #B9F8CF;
+      --success-subtle: rgb(0 201 80 / 0.16);
+      --ds-shadow-xs: 0 0.5px 1px 0px rgb(0 0 0 / 0.26);
+      --ds-shadow-sm: 0 0 0 1px #343434, 0 1px 2px 0px rgb(0 0 0 / 0.3);
+      --ds-shadow-md: 0 0 0 1px #424242, 0 4px 8px 0px rgb(0 0 0 / 0.525);
+      --ds-shadow-field: inset 0 1px 2px 0px rgb(0 0 0 / 0.3);
+      --ds-shadow-control: 0 1px 2px 0px rgb(0 0 0 / 0.3);
+      --ds-shadow-button: 0 0 0 0.5px #434343, 0 1px 2px 0 rgb(0 0 0 / 0.5);
+      --ds-shadow-primary: 0 0 0 0.5px #F2F2F2, 0 1px 2px 0 rgb(0 0 0 / 0.5);
+    }
+
+    *, ::before, ::after {
+      border-color: var(--line);
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--canvas);
+      color: var(--fg);
+      font-family: "InterVariable", "Inter", ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .text-heading-2 { font-family: "InterDisplay", "Inter", sans-serif; font-size: 38px; line-height: 46px; letter-spacing: -0.02em; font-weight: 500; }
+    .text-heading-4 { font-family: "InterDisplay", "Inter", sans-serif; font-size: 26px; line-height: 34px; letter-spacing: -0.015em; font-weight: 500; }
+    .text-ui-lg { font-size: 18px; line-height: 24px; letter-spacing: -0.015em; font-weight: 500; }
+    .text-ui-md { font-size: 16px; line-height: 24px; letter-spacing: -0.011em; font-weight: 500; }
+    .text-ui-sm { font-size: 14px; line-height: 20px; letter-spacing: -0.006em; font-weight: 500; }
+    .text-ui-xs { font-size: 12px; line-height: 16px; font-weight: 500; }
+    .text-body-lg { font-size: 17px; line-height: 27px; font-weight: 400; }
+    .text-body-md { font-size: 15px; line-height: 25px; font-weight: 400; }
+    .text-body-sm { font-size: 14px; line-height: 22px; font-weight: 400; }
+    .text-body-xs { font-size: 13px; line-height: 20px; font-weight: 400; }
+
+    @media (max-width: 640px) {
+      .text-heading-2 { font-size: 28px; line-height: 36px; }
+      .text-heading-4 { font-size: 22px; line-height: 30px; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #0A0A0A !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-fg min-h-screen">
+
+  <!-- MURO DE ACCESO POST-CHECKOUT -->
+  <div id="access-gate" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md bg-surface rounded-3xl p-6 sm:p-8 shadow-md border space-y-6">
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-2 h-6 px-3 rounded-full bg-subtle border text-ui-xs text-fg-muted">
+          <span class="size-2 rounded-full bg-success"></span>
+          <span>Propiedad Digital · Acceso Privado</span>
+        </div>
+        <button type="button" onclick="toggleTheme()" class="h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">
+          Tema
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="size-11 rounded-2xl bg-subtle border flex items-center justify-center text-fg">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h1 class="text-heading-4 text-fg pt-1">Ingresa tu código de acceso</h1>
+        <p class="text-body-sm text-fg-muted">
+          Introduce la clave entregada en tu recibo de compra para desbloquear el cuaderno interactivo, los 4 prompts conectados, los 50 ganchos y el directorio de 200 activos digitales.
+        </p>
+      </div>
+
+      <form onsubmit="handleUnlock(event)" class="space-y-3">
+        <div>
+          <label for="access-code-input" class="block text-ui-xs text-fg-muted mb-1.5">Código de activación</label>
+          <input id="access-code-input" type="text" autocomplete="off" placeholder="Ej. PROPIEDAD-21" class="w-full h-11 rounded-xl bg-field border px-3.5 font-mono text-ui-sm text-fg uppercase focus:outline-none focus:border-line-focus" />
+        </div>
+        <div id="access-error" class="hidden rounded-xl bg-danger-subtle text-danger-fg px-3.5 py-2.5 text-body-xs">
+          Código inválido. Verifica la clave incluida en tu comprobante de compra.
+        </div>
+        <button type="submit" class="w-full h-11 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover active:scale-[0.99] transition text-ui-sm cursor-pointer">
+          Desbloquear sistema completo
+        </button>
+      </form>
+
+      <div class="pt-2 border-t text-body-xs text-fg-muted flex items-center justify-between gap-2">
+        <span>¿Ya compraste? Revisa tu correo de confirmación.</span>
+        <span class="font-mono text-fg-subtle">v2.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL DESBLOQUEADO -->
+  <div id="main-app" class="hidden">
+    <!-- Barra superior -->
+    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur shadow-sm no-print">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="size-2.5 rounded-full bg-success shrink-0"></span>
+          <span class="text-ui-sm text-fg truncate">Propiedad Digital</span>
+          <span class="hidden sm:inline-flex items-center h-5 px-2 rounded-full bg-subtle border text-ui-xs font-mono text-fg-muted">Activo</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="window.print()" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">
+            Guardar PDF
+          </button>
+          <button type="button" onclick="toggleTheme()" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">
+            <span id="theme-label">Oscuro</span>
+          </button>
+          <button type="button" onclick="lockApp()" class="h-8 px-3 rounded-button-sm bg-subtle border text-fg-muted hover:text-fg text-ui-xs cursor-pointer">
+            Bloquear
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+
+      <!-- Portada y Navegación -->
+      <section class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="space-y-2">
+          <span class="font-mono text-ui-xs text-success-fg uppercase">Sistema Operativo de Ejecución · Propiedad Digital</span>
+          <h1 class="text-heading-2 text-fg">De lo que sabes a tu primer activo digital escalable</h1>
+          <p class="text-body-md text-fg-muted">
+            No necesitas descubrir “la idea que va a cambiar tu vida”. Solo necesitas encontrar una idea suficientemente buena para probarla en 48 horas, empaquetarla en <strong>Canva, Notion o una mini-app con IA</strong> y lanzarla en 7 días.
+          </p>
+        </div>
+
+        <!-- Barra de Modo Guiado (Uno por Uno) -->
+        <div class="bg-subtle rounded-2xl p-4 border space-y-3 no-print">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="text-ui-sm text-fg">🧭 Ruta Guiada: Avanza un bloque a la vez</div>
+              <p id="step-progress-label" class="text-body-xs text-fg-muted">Estás en el <strong>Paso 1 de 7</strong> · Empieza eligiendo tu habilidad y cliente ideal.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="btn-mode-guided" onclick="setViewMode('guided')" class="h-8 px-3 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer">
+                Uno por uno (Recomendado)
+              </button>
+              <button type="button" id="btn-mode-all" onclick="setViewMode('all')" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">
+                Ver todo junto
+              </button>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-field border overflow-hidden">
+            <div id="step-progress-bar" class="h-full bg-success transition-all duration-300" style="width: 14%"></div>
+          </div>
+          <nav aria-label="Índice de pasos" class="pt-1 flex flex-wrap gap-1.5">
+            <button type="button" data-step-nav="1" onclick="goToStep(1)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer">Paso 1 · Talento</button>
+            <button type="button" data-step-nav="2" onclick="goToStep(2)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 2 · Canal</button>
+            <button type="button" data-step-nav="3" onclick="goToStep(3)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 3 · Oferta y Formato</button>
+            <button type="button" data-step-nav="4" onclick="goToStep(4)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 4 · Título</button>
+            <button type="button" data-step-nav="5" onclick="goToStep(5)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 5 · Prompts IA</button>
+            <button type="button" data-step-nav="6" onclick="goToStep(6)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 6 · Validar y Ganchos</button>
+            <button type="button" data-step-nav="7" onclick="goToStep(7)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 7 · Lanzar + 200 Ideas</button>
+          </nav>
+        </div>
+
+        <!-- Barra anti-bloqueo con ejemplos precargados -->
+        <div class="bg-subtle rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div class="text-body-xs text-fg-muted">
+            <strong class="text-fg">¿Te quedaste en blanco?</strong> Carga un caso real en 1 clic o explora el <button type="button" onclick="goToStep(7)" class="underline text-fg font-medium cursor-pointer">Bono de 200 ideas</button>:
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="loadExample('finanzas')" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">Ej. Finanzas</button>
+            <button type="button" onclick="loadExample('fitness')" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">Ej. Fitness</button>
+            <button type="button" onclick="loadExample('creativo')" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">Ej. Creativo/IA</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FASE 1 -->
+      <section id="fase-1" data-step="1" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="rounded-2xl bg-success-subtle border border-success/30 px-4 py-3 flex items-center justify-between gap-3">
+          <span class="font-mono text-ui-xs text-success-fg uppercase">▶ EMPIEZA AQUÍ · PASO 1 DE 7 — TU ACCIÓN: LLENA EL EJERCICIO 1 (2 MINUTOS)</span>
+        </div>
+        <div class="space-y-1.5">
+          <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 01 · Extracción de Talento y 8 Principios</span>
+          <h2 class="text-heading-4 text-fg">Define qué sabes hacer y a quién vas a ayudar primero</h2>
+          <p class="text-body-md text-fg-muted">No necesitas ser el gurú número uno del mundo: solo necesitas <strong>ir un paso por delante de la persona a la que ayudas</strong> y empaquetar ese camino en un activo propio.</p>
+        </div>
+
+        <!-- Ejercicio 1 PRIMERO para acción inmediata -->
+        <div class="bg-subtle rounded-2xl p-5 border-2 border-primary/15 space-y-4">
+          <div class="text-ui-sm text-fg">✍️ Acción del Paso 1 · Extracción de Habilidad y Cliente Ideal</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="ex1-skill" class="block text-ui-xs text-fg-muted">1. ¿Qué sabes hacer, resolver o explicar mejor que el promedio?</label>
+              <textarea id="ex1-skill" rows="3" oninput="saveState()" placeholder="Ej. Ordenar finanzas personales desde cero, entrenar en casa en 30 min, editar videos rápidos..." class="w-full rounded-xl bg-field border p-3 text-body-sm text-fg focus:outline-none focus:border-line-focus"></textarea>
+            </div>
+            <div class="space-y-1.5">
+              <label for="ex1-audience" class="block text-ui-xs text-fg-muted">2. ¿A quién exactamente quieres ayudar primero?</label>
+              <textarea id="ex1-audience" rows="3" oninput="saveState()" placeholder="Ej. Freelancers con ingresos variables que no logran ahorrar a fin de mes..." class="w-full rounded-xl bg-field border p-3 text-body-sm text-fg focus:outline-none focus:border-line-focus"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 Principios Estratégicos de Monetización Digital (Colapsable para no distraer) -->
+        <details class="bg-subtle rounded-2xl p-4 border text-body-xs group">
+          <summary class="text-ui-xs text-fg cursor-pointer list-none flex items-center justify-between">
+            <span>🧭 Lectura de apoyo: Los 8 Principios de la Propiedad Digital y los 8 Vehículos Online</span>
+            <span class="font-mono text-fg-muted group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="space-y-4 pt-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-fg-muted">
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">1. No existe un método “mágico”:</strong> Todos funcionan si mantienes foco durante 90 días en lugar de saltar de idea cada semana.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">2. Elige los problemas que prefieres resolver:</strong> Los activos digitales cambian llamadas de agenda por creación de contenido y optimización de embudo.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">3. Apalancamiento vs. velocidad:</strong> Vender horas paga rápido pero tiene techo; crear activos digitales requiere unos días de armado pero escala sin límite de horario.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">4. A mayor implicación, mayor precio:</strong> Un activo autoservicio ($15–$49 USD) compensa el precio accesible con volumen sin tocar tu calendario.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">5. Márgenes cercanos al 90–100% a escala:</strong> A diferencia de las agencias que requieren contratar equipo, la copia #500 de tu activo cuesta lo mismo que la #1.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">6. Todo negocio opera con 3 motores:</strong> Captación (contenido/mensajes), Entrega (tu activo) y Operación (cobro automático).</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">7. Mismo sistema de atracción:</strong> Contenido útil → Llamado directo a tu recurso → Página de cobro simple.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">8. Construye una pieza a la vez:</strong> Todo lo que aprendas con tu primer activo (escribir, validar, vender) se transfiere al siguiente producto o comunidad.</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-fg-muted pt-2 border-t">
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">1. Activos Digitales Escalables (Nuestro foco):</strong> Guías, plantillas Notion/Canva y mini-apps. Margen ~95%, sin agenda, cero equipo.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">2. Micro-Software / Mini-Apps IA:</strong> Herramientas interactivas creadas con Gemini, ChatGPT o Claude que resuelven una tarea puntual.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">3. Servicio Especializado (“Hecho para ti”):</strong> Rápido para empezar sin audiencia, pero topa con las horas de tu semana.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">4. Consultoría / Mentoría 1 a 1:</strong> Ticket alto por criterio personalizado, ideal como escalón posterior para compradores de tus activos.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">5. Programas Híbridos:</strong> Transformación guiada en grupo + seguimiento; requiere alta prueba social previa.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">6. Cohortes / Retos en Vivo:</strong> Edición con fecha de inicio y cierre; gran energía pero ingresos por picos estacionales.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">7. Boletín de Pago:</strong> Ingresos recurrentes semanales; exige disciplina editorial constante sin pausas.</div>
+              <div class="bg-field p-3 rounded-xl border"><strong class="text-fg">8. Comunidad de Pago:</strong> Membresía recurrente; funciona mejor cuando ya tienes compradores previos de tus activos.</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="pt-2 flex justify-end no-print">
+          <button type="button" onclick="goToStep(2)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Paso 2 (Tu Canal) →
+          </button>
+        </div>
+      </section>
+
+      <!-- FASE 2 -->
+      <section id="fase-2" data-step="2" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="rounded-2xl bg-subtle border px-4 py-3 flex items-center justify-between gap-3">
+          <span class="font-mono text-ui-xs text-fg uppercase">▶ PASO 2 DE 7 — TU ACCIÓN: ELIGE TU NOMBRE Y CANAL DE CONTACTO (1 MINUTO)</span>
+        </div>
+        <div class="space-y-1.5">
+          <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 02 · Propiedad Propia y Canal de Distribución</span>
+          <h2 class="text-heading-4 text-fg">Define tu identidad y dónde vas a conversar con compradores</h2>
+          <p class="text-body-md text-fg-muted">Tu conocimiento necesita un hogar propio. Puedes operar con tu nombre personal o bajo una marca editorial temática, y distribuir desde un canal simple sin complicaciones técnicas.</p>
+        </div>
+
+        <div class="bg-subtle rounded-2xl p-5 border-2 border-primary/15 space-y-4">
+          <div class="text-ui-sm text-fg">✍️ Acción del Paso 2 · Identidad y Canal Principal</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="ex2-brand" class="block text-ui-xs text-fg-muted">1. Nombre de tu marca o proyecto editorial</label>
+              <input id="ex2-brand" type="text" oninput="saveState()" placeholder="Ej. Finanzas Claras / Tu Nombre" class="w-full h-10 rounded-xl bg-field border px-3 text-body-sm text-fg focus:outline-none focus:border-line-focus" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="ex2-channel" class="block text-ui-xs text-fg-muted">2. Canal directo para validar y vender</label>
+              <select id="ex2-channel" onchange="saveState()" class="w-full h-10 rounded-xl bg-field border px-3 text-body-sm text-fg focus:outline-none focus:border-line-focus">
+                <option value="Perfil social + Mensajes Directos (DM) y WhatsApp">Perfil social + Mensajes Directos (DM) y WhatsApp</option>
+                <option value="Grupos abiertos de Facebook + Messenger/WhatsApp">Grupos abiertos de Facebook + Messenger/WhatsApp</option>
+                <option value="Canal de difusión en Telegram o WhatsApp">Canal de difusión en Telegram o WhatsApp</option>
+                <option value="Boletín semanal por correo (Substack / Beehiiv)">Boletín semanal por correo (Substack / Beehiiv)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 no-print">
+          <button type="button" onclick="goToStep(1)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
+          <button type="button" onclick="goToStep(3)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Paso 3 (Oferta y Precio) →
+          </button>
+        </div>
+      </section>
+
+      <!-- FASE 3 -->
+      <section id="fase-3" data-step="3" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="rounded-2xl bg-subtle border px-4 py-3 flex items-center justify-between gap-3">
+          <span class="font-mono text-ui-xs text-fg uppercase">▶ PASO 3 DE 7 — TU ACCIÓN: DEFINE EL FORMATO, LA PROMESA Y EL PRECIO</span>
+        </div>
+        <div class="space-y-1.5">
+          <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 03 · Ingeniería de Oferta, Canva/Notion/Mini-Apps y Ecuación $1K</span>
+          <h2 class="text-heading-4 text-fg">Empaqueta tu solución y ponle números reales antes de producir</h2>
+          <p class="text-body-md text-fg-muted">Todo activo digital rentable resuelve un problema anclado en uno de los <strong>3 grandes deseos eternos</strong> (Riqueza/Ahorro, Salud/Energía o Relaciones/Estatus) y entrega un resultado medible.</p>
+        </div>
+
+        <!-- Ejercicio 3 -->
+        <div class="bg-subtle rounded-2xl p-5 border-2 border-primary/15 space-y-4">
+          <div class="text-ui-sm text-fg">✍️ Acción del Paso 3 · Arquitectura de tu Primer Activo Digital</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="ex3-desire" class="block text-ui-xs text-fg-muted">1. Deseo eterno principal que ataca</label>
+              <select id="ex3-desire" onchange="saveState()" class="w-full h-10 rounded-xl bg-field border px-3 text-body-sm text-fg focus:outline-none focus:border-line-focus">
+                <option value="Riqueza (ganar más, ahorrar dinero o recuperar tiempo productivo)">Riqueza (ganar más, ahorrar dinero o recuperar tiempo)</option>
+                <option value="Salud (mejorar energía, cuerpo, sueño o calma mental)">Salud (mejorar energía, cuerpo, sueño o calma mental)</option>
+                <option value="Relaciones (comunicación, pareja, crianza o estatus profesional)">Relaciones (comunicación, pareja, crianza o estatus)</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label for="ex3-vehicle" class="block text-ui-xs text-fg-muted">2. Vehículo / Formato del activo (Canva, Notion o Mini-App)</label>
+              <input id="ex3-vehicle" type="text" oninput="saveState()" placeholder="Ej. Guía visual en Canva + Plantilla Notion de presupuesto" class="w-full h-10 rounded-xl bg-field border px-3 text-body-sm text-fg focus:outline-none focus:border-line-focus" />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label for="ex3-promise" class="block text-ui-xs text-fg-muted">3. Promesa tangible (¿Qué logra el comprador tras usar tu activo?)</label>
+            <input id="ex3-promise" type="text" oninput="saveState()" placeholder="Ej. Ordenar sus finanzas y detectar fugas de dinero en 45 minutos sin hojas complejas" class="w-full h-10 rounded-xl bg-field border px-3 text-body-sm text-fg focus:outline-none focus:border-line-focus" />
+          </div>
+        </div>
+
+        <!-- Calculadora de Ecuación $1,000 USD -->
+        <div class="bg-subtle rounded-2xl p-5 border space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-ui-sm text-fg">🧮 La Ecuación de tus Primeros $1,000 USD</div>
+              <p class="text-body-xs text-fg-muted">Ajusta el precio de tu activo para ver cuántas ventas necesitas en total y por día.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="roi-price" class="text-ui-xs text-fg-muted">Precio activo:</label>
+              <div class="flex items-center gap-1 bg-field border rounded-lg px-2.5 h-9 font-mono text-ui-sm">
+                <span>$</span>
+                <input id="roi-price" type="number" min="5" max="500" value="25" oninput="updateROI(); saveState();" class="w-14 bg-transparent text-right text-fg focus:outline-none" />
+                <span class="text-ui-xs text-fg-muted">USD</span>
+              </div>
+            </div>
+          </div>
+          <div id="roi-output" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center"></div>
+        </div>
+
+        <!-- Bloque práctico: Cómo fabricarlo en 2h con Canva, Notion o Mini-Apps IA -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="bg-subtle rounded-2xl p-5 border space-y-2.5">
+            <div class="font-mono text-ui-xs text-fg-muted uppercase">Ejecución · Día 4</div>
+            <div class="text-ui-sm text-fg">🛠️ Los 3 mejores vehículos para fabricar tu activo</div>
+            <ul class="space-y-1.5 text-body-xs text-fg-muted">
+              <li><strong class="text-fg">Canva (Guías, Workbooks y Kits Visuales):</strong> Diseña manuales prácticos de 15–25 páginas, cuadernos de trabajo y portadas limpias listos para exportar a PDF.</li>
+              <li><strong class="text-fg">Notion (Sistemas, Tableros y Plantillas):</strong> Crea espacios de trabajo, rastreadores y sistemas operativos duplicables con 1 clic.</li>
+              <li><strong class="text-fg">Mini-Apps con Gemini, ChatGPT o Claude:</strong> Construye calculadoras interactivas, generadores de guiones, diagnósticos o asistentes paso a paso en un solo archivo web sin saber programar.</li>
+            </ul>
+          </div>
+          <div class="bg-subtle rounded-2xl p-5 border space-y-2.5">
+            <div class="font-mono text-ui-xs text-fg-muted uppercase">Cobro Global · Día 6</div>
+            <div class="text-ui-sm text-fg">🌍 Dónde subirlo y venderlo en 15 minutos</div>
+            <ul class="space-y-1.5 text-body-xs text-fg-muted">
+              <li><strong class="text-fg">Payhip (Recomendada inicio):</strong> $0/mes, cobra 5% por venta, acepta tarjeta/PayPal y entrega archivos o claves al instante.</li>
+              <li><strong class="text-fg">Gumroad:</strong> Muy conocida para creadores (10% comisión plana), ideal para tráfico desde redes sociales.</li>
+              <li><strong class="text-fg">Whop:</strong> Excelente si planeas sumar comunidad o acceso privado junto a tu recurso (~3% comisión).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 no-print">
+          <button type="button" onclick="goToStep(2)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
+          <button type="button" onclick="goToStep(4)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Paso 4 (Elegir Título) →
+          </button>
+        </div>
+      </section>
+
+      <!-- LABORATORIO ESPECIALIZADO DE TÍTULOS Y SUBTÍTULOS -->
+      <section id="lab-titulos" data-step="4" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="rounded-2xl bg-subtle border px-4 py-3 flex items-center justify-between gap-3">
+          <span class="font-mono text-ui-xs text-fg uppercase">▶ PASO 4 DE 7 — TU ACCIÓN: COPIA EL TÍTULO Y SUBTÍTULO DE TU PRODUCTO</span>
+        </div>
+        <div class="space-y-1.5">
+          <span class="font-mono text-ui-xs text-success-fg uppercase">★ Apartado Especializado · Naming y Posicionamiento</span>
+          <h2 class="text-heading-4 text-fg">Laboratorio de Títulos y Subtítulos para tu Producto Digital</h2>
+          <p class="text-body-md text-fg-muted">Un buen título detiene el desplazamiento; un buen subtítulo explica <strong>qué es, para quién es y qué resultado entrega</strong> sin humo. Elige una de estas opciones generadas con tus datos:</p>
+        </div>
+
+        <div class="bg-subtle rounded-2xl p-5 border-2 border-primary/15 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-ui-sm text-fg">✨ Propuestas automáticas listas para tu producto</div>
+              <p class="text-body-xs text-fg-muted">Haz clic en “Copiar” en la combinación que más te guste para usarla en tu página de ventas.</p>
+            </div>
+            <button type="button" onclick="renderTitleLab()" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer no-print">Actualizar ideas</button>
+          </div>
+          <div id="title-suggestions" class="space-y-2.5"></div>
+        </div>
+
+        <details class="bg-subtle rounded-2xl p-4 border text-body-xs group">
+          <summary class="text-ui-xs text-fg cursor-pointer list-none flex items-center justify-between">
+            <span>📖 Ver las 4 fórmulas de referencia con ejemplos reales</span>
+            <span class="font-mono text-fg-muted group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+            <div class="bg-field p-3.5 rounded-xl border space-y-1">
+              <div class="font-mono text-fg-muted">Fórmula 1 · Resultado + Plazo Realista</div>
+              <div class="text-ui-sm text-fg">“Presupuesto Cero Estrés: Ordena tus finanzas personales en 45 minutos sin hojas complicadas”</div>
+            </div>
+            <div class="bg-field p-3.5 rounded-xl border space-y-1">
+              <div class="font-mono text-fg-muted">Fórmula 2 · El Mecanismo o Sistema</div>
+              <div class="text-ui-sm text-fg">“El Sistema de Bloques Profundos: Recupera 2 horas diarias de enfoque real trabajando desde casa”</div>
+            </div>
+            <div class="bg-field p-3.5 rounded-xl border space-y-1">
+              <div class="font-mono text-fg-muted">Fórmula 3 · Sin el Obstáculo Odiado</div>
+              <div class="text-ui-sm text-fg">“Clientes Constantes sin Bailar en Redes: Guiones directos para conseguir tus primeros 10 clientes”</div>
+            </div>
+            <div class="bg-field p-3.5 rounded-xl border space-y-1">
+              <div class="font-mono text-fg-muted">Fórmula 4 · Kit / Bóveda Lista para Usar</div>
+              <div class="text-ui-sm text-fg">“Bóveda de 50 Plantillas Notion para Freelancers: Gestiona proyectos, cobros y entregas en un solo lugar”</div>
+            </div>
+          </div>
+        </details>
+
+        <div class="pt-2 flex items-center justify-between gap-3 no-print">
+          <button type="button" onclick="goToStep(3)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
+          <button type="button" onclick="goToStep(5)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Paso 5 (Prompts de IA) →
+          </button>
+        </div>
+      </section>
+
+      <!-- FASE 4: LOS 4 SISTEMAS DE PROMPTS CONECTADOS -->
+      <section id="fase-4" data-step="5" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="rounded-2xl bg-subtle border px-4 py-3 flex items-center justify-between gap-3">
+          <span class="font-mono text-ui-xs text-fg uppercase">▶ PASO 5 DE 7 — TU ACCIÓN: COPIA EL PROMPT 1 Y PÉGALO EN TU IA</span>
+        </div>
+        <div class="space-y-1.5">
+          <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 04 · Los 4 Sistemas de Instrucción para tu IA</span>
+          <h2 class="text-heading-4 text-fg">Prompts operativos conectados a tus ejercicios</h2>
+          <p class="text-body-md text-fg-muted">Empieza copiando el <strong>Prompt 1</strong> en ChatGPT, Claude o Gemini para armar el índice exacto de tu producto; luego usa los Prompts 2, 3 y 4 conforme avances.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 no-print" id="prompt-tabs">
+          <button type="button" data-tab="0" onclick="selectPromptTab(0)" class="prompt-tab h-9 px-3.5 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer">1. Entrevistador de Nicho (Empieza aquí)</button>
+          <button type="button" data-tab="1" onclick="selectPromptTab(1)" class="prompt-tab h-9 px-3.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">2. Prueba de Demanda 48h</button>
+          <button type="button" data-tab="2" onclick="selectPromptTab(2)" class="prompt-tab h-9 px-3.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">3. Redactor Página de Ventas</button>
+          <button type="button" data-tab="3" onclick="selectPromptTab(3)" class="prompt-tab h-9 px-3.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">4. Plan de Lanzamiento 7 Días</button>
+        </div>
+
+        <div class="bg-subtle rounded-2xl p-4 sm:p-5 border-2 border-primary/15 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span id="prompt-title" class="text-ui-sm text-fg">Enfoque 1 · Entrevistador Secuencial de Activo Digital</span>
+            <button type="button" id="copy-prompt-btn" onclick="copyCurrentPrompt()" class="h-8 px-3.5 rounded-button-sm bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-xs cursor-pointer no-print">
+              Copiar prompt completo
+            </button>
+          </div>
+          <pre id="prompt-box" class="whitespace-pre-wrap font-mono text-body-xs text-fg bg-field p-4 rounded-xl border max-h-96 overflow-y-auto"></pre>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 no-print">
+          <button type="button" onclick="goToStep(4)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
+          <button type="button" onclick="goToStep(6)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Paso 6 (Validar y Ganchos) →
+          </button>
+        </div>
+      </section>
+
+      <!-- FASE 5: VALIDACIÓN, BÓVEDA DE MENSAJES Y 50 GANCHOS -->
+      <section id="fase-5" data-step="6" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="rounded-2xl bg-subtle border px-4 py-3 flex items-center justify-between gap-3">
+          <span class="font-mono text-ui-xs text-fg uppercase">▶ PASO 6 DE 7 — TU ACCIÓN: PUBLICA 1 GANCHO Y ENVÍA 10 MENSAJES</span>
+        </div>
+        <div class="space-y-1.5">
+          <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 05 · Validación Real, Bóveda de Mensajes y 50 Ganchos Orgánicos</span>
+          <h2 class="text-heading-4 text-fg">Valida con tu audiencia (o grupos abiertos) antes de producir de más</h2>
+          <p class="text-body-md text-fg-muted">
+            El escenario ideal es cuando <strong>ya creas contenido alrededor de tu cliente ideal</strong> y quieres monetizarlo sirviendo mejor a tu audiencia mediante el <strong>Embudo de Conciencia</strong>. Si aún empiezas desde cero, aplica estos mismos mensajes en <strong>grupos abiertos de Facebook</strong> o comunidades de tu tema.
+          </p>
+        </div>
+
+        <!-- Bóveda de Mensajes Directos -->
+        <div class="bg-subtle rounded-2xl p-5 border-2 border-primary/15 space-y-3">
+          <div class="text-ui-sm text-fg">💌 1º Copia tu Mensaje Directo (Bóveda de DMs y Seguimientos)</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-body-xs">
+            <div class="bg-field p-3.5 rounded-xl border space-y-2">
+              <div class="font-mono text-fg-muted">1. Apertura de Validación (DM / WhatsApp)</div>
+              <p class="text-fg">“Hola [Nombre], vi tu comentario sobre [problema]. Estoy armando una guía/plantilla práctica para resolver exactamente eso en menos tiempo. ¿Qué es lo que más se te complica hoy de [tema]?”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Hola [Nombre], vi tu comentario sobre [problema]. Estoy armando una guía/plantilla práctica para resolver exactamente eso en menos tiempo. ¿Qué es lo que más se te complica hoy de [tema]?')" class="h-7 px-2.5 rounded-button-sm bg-subtle border text-ui-xs text-fg cursor-pointer no-print">Copiar</button>
+            </div>
+            <div class="bg-field p-3.5 rounded-xl border space-y-2">
+              <div class="font-mono text-fg-muted">2. Oferta Fundador (Tras responder)</div>
+              <p class="text-fg">“Justo por eso lo estoy creando. Esta semana libero las primeras 10 copias a precio fundador ($[Precio] USD) para quienes me den su opinión real al usarlo. ¿Te paso el enlace cuando esté listo el viernes?”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Justo por eso lo estoy creando. Esta semana libero las primeras 10 copias a precio fundador ($[Precio] USD) para quienes me den su opinión real al usarlo. ¿Te paso el enlace cuando esté listo el viernes?')" class="h-7 px-2.5 rounded-button-sm bg-subtle border text-ui-xs text-fg cursor-pointer no-print">Copiar</button>
+            </div>
+            <div class="bg-field p-3.5 rounded-xl border space-y-2">
+              <div class="font-mono text-fg-muted">3. Seguimiento Suave (A las 48 horas)</div>
+              <p class="text-fg">“Hola [Nombre], paso rápido por aquí porque hoy cierro el acceso fundador de [Nombre del Activo] antes de pasarlo a su precio regular. Te dejo el link por si aún quieres aprovecharlo: [Enlace]”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Hola [Nombre], paso rápido por aquí porque hoy cierro el acceso fundador de [Nombre del Activo] antes de pasarlo a su precio regular. Te dejo el link por si aún quieres aprovecharlo: [Enlace]')" class="h-7 px-2.5 rounded-button-sm bg-subtle border text-ui-xs text-fg cursor-pointer no-print">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kit de 50 Ganchos Orgánicos -->
+        <div class="bg-subtle rounded-2xl p-5 border space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-ui-sm text-fg">🧲 2º Elige 1 Gancho Orgánico para publicar hoy (50 opciones)</div>
+              <p class="text-body-xs text-fg-muted">Filtra por etapa del Embudo de Conciencia y reemplaza los corchetes con tu tema.</p>
+            </div>
+            <select id="hook-filter" onchange="renderHooks()" class="h-8 rounded-lg bg-field border px-2.5 text-ui-xs text-fg no-print">
+              <option value="all">Todos los 50 ganchos</option>
+              <option value="problema">1. Conciencia del Problema (1–10)</option>
+              <option value="error">2. Errores Comunes y Mitos (11–20)</option>
+              <option value="proceso">3. Proceso Paso a Paso (21–30)</option>
+              <option value="contraste">4. Contraste y Verdades Incómodas (31–40)</option>
+              <option value="venta">5. Prueba de Interés y Venta Suave (41–50)</option>
+            </select>
+          </div>
+          <div id="hooks-list" class="grid grid-cols-1 gap-2 text-body-xs max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Guía Paso a Paso: Pasarelas Internacionales de Cobro en Dólares -->
+        <div class="bg-subtle rounded-2xl p-5 border-2 border-success/30 space-y-4">
+          <div class="space-y-1">
+            <span class="font-mono text-ui-xs text-success-fg uppercase">🌍 Radar de Plataformas Globales · Cobro Internacional</span>
+            <div class="text-ui-md text-fg">Cómo configurar tu pasarela para cobrar en dólares desde cualquier país (Tarjeta y PayPal)</div>
+            <p class="text-body-xs text-fg-muted">
+              No necesitas abrir una empresa en EE. UU. ni pagar mensualidades para vender a clientes de todo el mundo. Estas plataformas actúan como comerciante registrado, procesan tarjetas y PayPal en USD y te transfieren tus ganancias:
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-body-xs">
+            <div class="bg-field p-4 rounded-xl border space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-ui-sm text-fg">1. Payhip (Ideal para empezar)</span>
+                <span class="font-mono text-success-fg bg-success-subtle px-2 py-0.5 rounded-full">$0/mes</span>
+              </div>
+              <p class="text-fg-muted"><strong>Comisión:</strong> 5% por venta (solo pagas si vendes).</p>
+              <ol class="list-decimal pl-4 space-y-1 text-fg-muted">
+                <li>Crea tu cuenta gratis en <span class="font-mono text-fg">payhip.com</span>.</li>
+                <li>Ve a <em>Account → Settings → Payment Details</em> y conecta tu cuenta de <strong>PayPal</strong> o <strong>Stripe</strong>.</li>
+                <li>Haz clic en <em>Products → Add New Product → Digital Product</em>, sube tu PDF/archivo o pega el enlace de tu plantilla Notion/Mini-App y fija el precio en <strong>USD</strong>.</li>
+                <li>Copia tu enlace directo de pago y compártelo.</li>
+              </ol>
+            </div>
+
+            <div class="bg-field p-4 rounded-xl border space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-ui-sm text-fg">2. Gumroad (Tráfico orgánico)</span>
+                <span class="font-mono text-success-fg bg-success-subtle px-2 py-0.5 rounded-full">$0/mes</span>
+              </div>
+              <p class="text-fg-muted"><strong>Comisión:</strong> 10% plana por transacción.</p>
+              <ol class="list-decimal pl-4 space-y-1 text-fg-muted">
+                <li>Regístrate en <span class="font-mono text-fg">gumroad.com</span> con tu correo.</li>
+                <li>En <em>Settings → Payments</em> configura tu cuenta bancaria local (disponible en la mayoría de países de LATAM y España) o PayPal para recibir retiros semanales en USD.</li>
+                <li>Crea tu producto en <em>Products → New Product</em>, añade portada, descripción y el archivo o clave de acceso.</li>
+                <li>Publica y usa tu link corto en tu biografía.</li>
+              </ol>
+            </div>
+
+            <div class="bg-field p-4 rounded-xl border space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-ui-sm text-fg">3. Whop (Activos + Comunidad)</span>
+                <span class="font-mono text-success-fg bg-success-subtle px-2 py-0.5 rounded-full">~3%</span>
+              </div>
+              <p class="text-fg-muted"><strong>Comisión:</strong> Desde ~3% + procesamiento.</p>
+              <ol class="list-decimal pl-4 space-y-1 text-fg-muted">
+                <li>Abre tu tienda en <span class="font-mono text-fg">whop.com</span> sin costo inicial.</li>
+                <li>Activa los módulos que entregarás tras el pago (archivos descargables, enlaces privados o chat de alumnos).</li>
+                <li>Conecta tu método de retiro (transferencia internacional o billetera compatible) en el panel de pagos.</li>
+                <li>Comparte tu página de checkout optimizada para móvil.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="bg-field p-3.5 rounded-xl border text-body-xs text-fg-muted">
+            <strong class="text-fg">💡 Tip rápido de seguridad y entrega:</strong> Si vendes una Mini-App web o sistema interactivo, puedes protegerlo con un código único (igual que este sistema) y configurar la plataforma para que entregue esa clave automáticamente en el recibo después del pago.
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3 no-print">
+          <button type="button" onclick="goToStep(5)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
+          <button type="button" onclick="goToStep(7)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Paso 7 (Lanzar y 200 Ideas) →
+          </button>
+        </div>
+      </section>
+
+      <!-- FASE 6 + BONO 200 IDEAS (PASO 7) -->
+      <div data-step="7" class="step-block space-y-8">
+        <section id="fase-6" class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="rounded-2xl bg-success-subtle border border-success/30 px-4 py-3 flex items-center justify-between gap-3">
+            <span class="font-mono text-ui-xs text-success-fg uppercase">▶ PASO 7 DE 7 — TU ACCIÓN: MARCA TU CHECKLIST DIARIA Y REGISTRA TUS VENTAS</span>
+          </div>
+          <div class="space-y-1.5">
+            <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 06 · Hoja de Ruta 7 Días, Sprint 30d y Tablero $1,000 USD</span>
+            <h2 class="text-heading-4 text-fg">Ejecuta sin dispersarte y mide tu avance real</h2>
+          </div>
+
+          <!-- Tablero Interactivo $1K -->
+          <div class="bg-subtle rounded-2xl p-5 border-2 border-primary/15 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-ui-sm text-fg">⭐️ Tablero Interactivo hacia tus Primeros $1,000 USD</div>
+                <p class="text-body-xs text-fg-muted">Registra cuántas unidades llevas vendidas para visualizar tu progreso.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="tracker-sales" class="text-ui-xs text-fg-muted">Ventas logradas:</label>
+                <input id="tracker-sales" type="number" min="0" max="1000" value="0" oninput="updateROI(); saveState();" class="w-20 h-9 rounded-lg bg-field border px-2.5 text-right font-mono text-ui-sm text-fg" />
+              </div>
+            </div>
+            <div class="w-full h-3 rounded-full bg-field border overflow-hidden">
+              <div id="tracker-bar" class="h-full bg-success transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="tracker-status" class="text-body-xs font-mono text-fg-muted">$0 USD acumulados de $1,000 USD (0%)</div>
+          </div>
+
+          <!-- Checklist de 7 Días -->
+          <div class="bg-subtle rounded-2xl p-5 border space-y-3">
+            <div class="text-ui-sm text-fg">🗓️ Checklist de Lanzamiento en 7 Días (y repetición en Sprint de 30 Días)</div>
+            <div id="tasks-list" class="space-y-2 text-body-sm"></div>
+          </div>
+        </section>
+
+        <!-- BONO: 200 IDEAS DE ACTIVOS DIGITALES -->
+        <section id="bono-200" class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-success/30 space-y-6">
+          <div class="space-y-3">
+            <div class="space-y-1.5">
+              <span class="font-mono text-ui-xs text-success-fg uppercase">★ Bono Exclusivo · Directorio Completo de 200 Ideas</span>
+              <h2 class="text-heading-4 text-fg">200 ideas de activos digitales para lanzar tu siguiente producto</h2>
+              <p class="text-body-md text-fg-muted">Filtra por categoría o busca una palabra clave (ej. <em>Notion, Canva, mini-app, finanzas, fitness, cocina, IA</em>). Al hacer clic en <strong>“Usar”</strong>, la idea se carga directo en el Paso 3:</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 no-print">
+              <input id="ideas-search" type="text" oninput="renderIdeas200()" placeholder="Buscar entre las 200 ideas (ej. plantilla, mini-app, guía, nutrición, ventas)..." class="flex-1 h-10 rounded-xl bg-field border px-3 text-body-sm text-fg focus:outline-none focus:border-line-focus" />
+              <select id="ideas-category" onchange="renderIdeas200()" class="h-10 rounded-xl bg-field border px-3 text-ui-xs text-fg">
+                <option value="all">Todas las categorías (200)</option>
+                <option value="0">1. Finanzas Personales y Dinero (1–20)</option>
+                <option value="1">2. Negocios, Ventas y Freelance (21–40)</option>
+                <option value="2">3. Productividad y Sistemas Notion (41–60)</option>
+                <option value="3">4. Inteligencia Artificial y Prompts (61–80)</option>
+                <option value="4">5. Mini-Apps y Calculadoras Web (81–100)</option>
+                <option value="5">6. Salud, Fitness y Nutrición (101–120)</option>
+                <option value="6">7. Psicología, Hábitos y Bienestar (121–140)</option>
+                <option value="7">8. Creativos, Video, Diseño y Escritura (141–160)</option>
+                <option value="8">9. Carrera Profesional, Idiomas y Estudio (161–180)</option>
+                <option value="9">10. Oficios, Hogar, Cocina y Estilo de Vida (181–200)</option>
+              </select>
+            </div>
+            <div id="ideas-count" class="text-ui-xs font-mono text-fg-muted">Mostrando 200 ideas de activos digitales</div>
+          </div>
+
+          <div id="ideas-200-container" class="space-y-4"></div>
+
+          <div class="pt-2 flex items-center justify-between gap-3 no-print">
+            <button type="button" onclick="goToStep(6)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
+            <button type="button" onclick="goToStep(1)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+              ↻ Crear un nuevo activo desde el Paso 1
+            </button>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const MASTER_ACCESS_CODE = 'PROPIEDAD-21';
+    const AUTH_STORAGE_KEY = 'propiedad_digital_unlocked_v2';
+    const DATA_STORAGE_KEY = 'propiedad_digital_workbook_v2';
+    let currentPromptTab = 0;
+    let currentStep = 1;
+    let viewMode = 'guided';
+
+    const stepDescriptions = {
+      1: 'Estás en el <strong>Paso 1 de 7</strong> · Empieza llenando qué sabes hacer y a quién vas a ayudar.',
+      2: 'Estás en el <strong>Paso 2 de 7</strong> · Elige el nombre de tu marca y tu canal principal de contacto.',
+      3: 'Estás en el <strong>Paso 3 de 7</strong> · Define el formato (Canva, Notion o Mini-App), la promesa y el precio.',
+      4: 'Estás en el <strong>Paso 4 de 7</strong> · Elige un título y subtítulo claro para tu activo digital.',
+      5: 'Estás en el <strong>Paso 5 de 7</strong> · Copia el Prompt 1 y pégalo en ChatGPT, Claude o Gemini.',
+      6: 'Estás en el <strong>Paso 6 de 7</strong> · Publica 1 gancho orgánico y envía tus primeros mensajes de validación.',
+      7: 'Estás en el <strong>Paso 7 de 7</strong> · Completa tu checklist de 7 días, registra ventas o explora las 200 ideas.'
+    };
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const btnGuided = document.getElementById('btn-mode-guided');
+      const btnAll = document.getElementById('btn-mode-all');
+      if (btnGuided && btnAll) {
+        if (mode === 'guided') {
+          btnGuided.className = 'h-8 px-3 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer';
+          btnAll.className = 'h-8 px-3 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer';
+        } else {
+          btnAll.className = 'h-8 px-3 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer';
+          btnGuided.className = 'h-8 px-3 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer';
+        }
+      }
+      applyStepVisibility(false);
+    }
+
+    function goToStep(stepNum) {
+      currentStep = Math.min(7, Math.max(1, stepNum));
+      applyStepVisibility(true);
+    }
+
+    function applyStepVisibility(shouldScroll) {
+      document.querySelectorAll('.step-block').forEach(block => {
+        const s = parseInt(block.getAttribute('data-step'), 10);
+        if (viewMode === 'all' || s === currentStep) {
+          block.classList.remove('hidden');
+        } else {
+          block.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.step-nav-btn').forEach(btn => {
+        const s = parseInt(btn.getAttribute('data-step-nav'), 10);
+        if (s === currentStep) {
+          btn.className = 'step-nav-btn h-7 px-2.5 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer';
+        } else if (s < currentStep) {
+          btn.className = 'step-nav-btn h-7 px-2.5 rounded-button-sm bg-success-subtle text-success-fg border border-success/30 text-ui-xs cursor-pointer';
+        } else {
+          btn.className = 'step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer';
+        }
+      });
+
+      const bar = document.getElementById('step-progress-bar');
+      const label = document.getElementById('step-progress-label');
+      if (bar) bar.style.width = Math.round((currentStep / 7) * 100) + '%';
+      if (label) label.innerHTML = stepDescriptions[currentStep] || '';
+
+      if (shouldScroll) {
+        const target = document.querySelector(`.step-block[data-step="${currentStep}"]`);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    let tasks = [
+      { id: 1, text: 'Día 1: Completar Ejercicios 1, 2 y 3 (habilidad, cliente ideal y promesa tangible).', done: false },
+      { id: 2, text: 'Día 2: Ejecutar el Prompt 1 (Entrevistador de Nicho) y guardar el Expediente Maestro.', done: false },
+      { id: 3, text: 'Día 3: Publicar 1 gancho de validación y conversar con 10 personas reales en DM o grupos.', done: false },
+      { id: 4, text: 'Día 4: Construir la versión mínima del activo en Canva, Notion o Mini-App con IA.', done: false },
+      { id: 5, text: 'Día 5: Elegir título/subtítulo en el Laboratorio y generar la página de ventas con Prompt 3.', done: false },
+      { id: 6, text: 'Día 6: Subir el producto y enlace de cobro en Payhip, Gumroad o Whop.', done: false },
+      { id: 7, text: 'Día 7: Enviar el enlace de acceso fundador a los interesados y cerrar las primeras ventas.', done: false }
+    ];
+
+    function safeGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function safeRemove(key) {
+      try { localStorage.removeItem(key); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      const label = document.getElementById('theme-label');
+      if (label) label.textContent = isDark ? 'Claro' : 'Oscuro';
+    }
+
+    function checkStoredAccess() {
+      const unlocked = safeGet(AUTH_STORAGE_KEY) === 'true';
+      const gate = document.getElementById('access-gate');
+      const app = document.getElementById('main-app');
+      if (!gate || !app) return;
+      if (unlocked) {
+        gate.classList.add('hidden');
+        app.classList.remove('hidden');
+      } else {
+        gate.classList.remove('hidden');
+        app.classList.add('hidden');
+      }
+    }
+
+    function handleUnlock(e) {
+      e.preventDefault();
+      const input = document.getElementById('access-code-input');
+      const errorBox = document.getElementById('access-error');
+      const val = (input?.value || '').trim().toUpperCase();
+      if (val === MASTER_ACCESS_CODE || /^PD21-[A-Z0-9]{4}$/.test(val)) {
+        safeSet(AUTH_STORAGE_KEY, 'true');
+        if (errorBox) errorBox.classList.add('hidden');
+        checkStoredAccess();
+      } else {
+        if (errorBox) errorBox.classList.remove('hidden');
+      }
+    }
+
+    function lockApp() {
+      safeRemove(AUTH_STORAGE_KEY);
+      checkStoredAccess();
+    }
+
+    function getFormContext() {
+      const skill = (document.getElementById('ex1-skill')?.value || '').trim() || '[Tu habilidad o conocimiento clave]';
+      const audience = (document.getElementById('ex1-audience')?.value || '').trim() || '[Tu cliente ideal específico]';
+      const brand = (document.getElementById('ex2-brand')?.value || '').trim() || '[Nombre de tu marca o proyecto]';
+      const channel = (document.getElementById('ex2-channel')?.value || '').trim() || 'Perfil social + Mensajes Directos (DM) y WhatsApp';
+      const desire = (document.getElementById('ex3-desire')?.value || '').trim() || 'Riqueza (ganar más, ahorrar dinero o recuperar tiempo productivo)';
+      const vehicle = (document.getElementById('ex3-vehicle')?.value || '').trim() || '[Formato del activo: Guía Canva / Plantilla Notion / Mini-App]';
+      const promise = (document.getElementById('ex3-promise')?.value || '').trim() || '[Resultado concreto y medible que logra el cliente]';
+      const price = (document.getElementById('roi-price')?.value || '25').trim();
+      return { skill, audience, brand, channel, desire, vehicle, promise, price };
+    }
+
+    function selectPromptTab(idx) {
+      currentPromptTab = idx;
+      document.querySelectorAll('.prompt-tab').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'prompt-tab h-9 px-3.5 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer';
+        } else {
+          btn.className = 'prompt-tab h-9 px-3.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer';
+        }
+      });
+      renderPrompt();
+    }
+
+    function renderPrompt() {
+      const box = document.getElementById('prompt-box');
+      const titleEl = document.getElementById('prompt-title');
+      if (!box || !titleEl) return;
+      const ctx = getFormContext();
+
+      const prompts = [
+        {
+          title: 'Enfoque 1 · Entrevistador de Nicho (1 pregunta a la vez)',
+          text: `Actúa como un estratega experto en creación y validación de activos digitales escalables (guías en Canva, sistemas en Notion y mini-apps interactivas).
+
+DATOS ACTUALES DE MI PROYECTO:
+- Habilidad / tema base: ${ctx.skill}
+- Cliente ideal inicial: ${ctx.audience}
+- Marca / proyecto: ${ctx.brand}
+- Deseo eterno principal: ${ctx.desire}
+- Formato tentativo: ${ctx.vehicle}
+- Promesa inicial: ${ctx.promise}
+
+INSTRUCCIONES ESTRICTAS:
+1. Hazme UNA SOLA PREGUNTA A LA VEZ. Espera mi respuesta antes de pasar a la siguiente. No me des listas largas ni te adelantes.
+2. Guíame a través de estas 6 preguntas secuenciales para afilar mi activo digital:
+   - Pregunta 1 (Ventaja práctica): ¿Qué problema concreto ya resolviste para ti o para otros donde vas al menos un paso por delante?
+   - Pregunta 2 (Dolor urgente): ¿Cuál es la frustración diaria por la que mi cliente ideal (${ctx.audience}) pagaría hoy por quitarse de encima?
+   - Pregunta 3 (Anclaje en deseo eterno): ¿Cómo se traduce esa solución en ahorro de tiempo, ahorro de dinero, mejor salud o mejores relaciones?
+   - Pregunta 4 (Activo mínimo viable): Entre una guía visual en Canva, una plantilla en Notion o una mini-app interactiva, ¿cuál entrega el resultado más rápido en menos de 48 horas de armado?
+   - Pregunta 5 (Promesa verificable): Redacta 3 opciones de promesa concreta sin exageraciones ni humo.
+   - Pregunta 6 (Estructura interna): Propón el índice exacto de módulos, plantillas o pantallas que llevará el producto.
+3. Al finalizar la Pregunta 6, entrégame mi "EXPEDIENTE MAESTRO DE ACTIVO DIGITAL" ordenado y listo para ejecutar.
+
+Empieza ahora haciéndome únicamente la Pregunta 1.`
+        },
+        {
+          title: 'Enfoque 2 · Protocolo de Validación en 48 Horas (Embudo de Conciencia)',
+          text: `Actúa como especialista en validación rápida de productos digitales sin audiencia masiva.
+
+CONTEXTO DE MI ACTIVO:
+- Tema / habilidad: ${ctx.skill}
+- Cliente ideal: ${ctx.audience}
+- Canal principal: ${ctx.channel}
+- Vehículo elegido: ${ctx.vehicle}
+- Promesa: ${ctx.promise}
+- Precio objetivo: $${ctx.price} USD
+
+TAREA:
+Diseña mi protocolo exacto de validación en 48 horas antes de producir el activo completo:
+1. Redacta 2 publicaciones cortas alineadas al Embudo de Conciencia (una enfocada en el problema cotidiano y otra mostrando el mecanismo de solución) para publicar en mi perfil o en grupos abiertos de Facebook de mi nicho, cerrando con un llamado a comentar una palabra clave.
+2. Dame un guion de mensaje directo (DM / WhatsApp) de máximo 4 líneas para iniciar conversación natural con quienes comenten o interactúen.
+3. Redacta la pregunta exacta de intención de pago para ofrecer las primeras 10 copias a precio fundador ($${ctx.price} USD) sin sonar desesperado.
+4. Define el criterio objetivo de "luz verde" (cuántas respuestas positivas necesito en 48h para empezar a fabricar el activo).`
+        },
+        {
+          title: 'Enfoque 3 · Redactor de Página de Ventas Realista (Método PASTOR)',
+          text: `Actúa como copywriter de respuesta directa especializado en activos digitales prácticos, claros y sin promesas irreales.
+
+DATOS DE MI OFERTA:
+- Marca: ${ctx.brand}
+- Cliente ideal: ${ctx.audience}
+- Producto / Vehículo: ${ctx.vehicle}
+- Promesa tangible: ${ctx.promise}
+- Deseo principal: ${ctx.desire}
+- Precio: $${ctx.price} USD
+
+TAREA:
+Redacta el texto completo de mi página de ventas lista para publicar en Payhip, Gumroad o Whop siguiendo esta estructura:
+1. Titular claro + Subtítulo explicativo (qué es, para quién es y qué resultado concreto entrega).
+2. Problema real y empatía (sin criticar al lector; enfocándonos en dejar de improvisar y tener un sistema probado).
+3. Qué incluye exactamente por dentro (desglose en viñetas accionables y tangibles).
+4. Filtro honesto: "Es para ti si..." y "No es para ti si...".
+5. Matemática de retorno / valor (por qué vale mucho más que $${ctx.price} USD).
+6. Llamado a la acción directo, garantía sin riesgo de 7 días y 4 preguntas frecuentes clave.`
+        },
+        {
+          title: 'Enfoque 4 · Motor de Lanzamiento Diario de 7 Días',
+          text: `Actúa como director de lanzamientos minimalistas para creadores y especialistas independientes.
+
+DATOS DE MI LANZAMIENTO:
+- Marca: ${ctx.brand}
+- Canal de distribución: ${ctx.channel}
+- Cliente ideal: ${ctx.audience}
+- Activo digital: ${ctx.vehicle}
+- Promesa: ${ctx.promise}
+- Precio: $${ctx.price} USD
+
+TAREA:
+Crea mi calendario operativo día por día (del Día 1 al Día 7) adaptado específicamente a mi canal (${ctx.channel}):
+- Día 1: Gancho de diagnóstico del problema (atraer a quienes sufren el dolor).
+- Día 2: Mini-lección práctica + detrás de cámaras de cómo estoy armando el activo.
+- Día 3: Error común que frena a ${ctx.audience} + llamado a conversación directa.
+- Día 4: Apertura de acceso fundador (primeras copias a $${ctx.price} USD).
+- Día 5: Caso práctico / demostración por dentro de ${ctx.vehicle}.
+- Día 6: Respuesta a la objeción principal ("¿Y si no tengo tiempo / experiencia?").
+- Día 7: Últimas horas de precio fundador + mensaje de cierre directo.
+
+Para cada día entrégame: objetivo del día, gancho inicial, estructura del mensaje y llamado a la acción.`
+        }
+      ];
+
+      const selected = prompts[currentPromptTab] || prompts[0];
+      titleEl.textContent = selected.title;
+      box.textContent = selected.text;
+    }
+
+    function copyCurrentPrompt() {
+      const box = document.getElementById('prompt-box');
+      const btn = document.getElementById('copy-prompt-btn');
+      if (!box || !btn) return;
+      copyTextDirect(btn, box.textContent);
+    }
+
+    function updateROI() {
+      const price = Math.max(1, parseFloat(document.getElementById('roi-price')?.value) || 25);
+      const salesDone = Math.max(0, parseInt(document.getElementById('tracker-sales')?.value, 10) || 0);
+      const salesFor1k = Math.ceil(1000 / price);
+      const perDay30 = (salesFor1k / 30).toFixed(1);
+      const revenue = salesDone * price;
+      const pct = Math.min(100, Math.round((revenue / 1000) * 100));
+
+      const out = document.getElementById('roi-output');
+      if (out) {
+        out.innerHTML = `
+          <div class="bg-field p-3 rounded-xl border">
+            <div class="text-ui-xs text-fg-muted">Meta $1,000 USD</div>
+            <div class="text-ui-lg font-mono text-fg">${salesFor1k} ventas</div>
+          </div>
+          <div class="bg-field p-3 rounded-xl border">
+            <div class="text-ui-xs text-fg-muted">Ritmo en 30 días</div>
+            <div class="text-ui-lg font-mono text-fg">${perDay30} / día</div>
+          </div>
+          <div class="bg-field p-3 rounded-xl border">
+            <div class="text-ui-xs text-fg-muted">Margen estimado</div>
+            <div class="text-ui-lg font-mono text-success-fg">~95%</div>
+          </div>
+          <div class="bg-field p-3 rounded-xl border">
+            <div class="text-ui-xs text-fg-muted">Recuperas $21 USD</div>
+            <div class="text-ui-lg font-mono text-fg">${Math.ceil(21 / price)} venta(s)</div>
+          </div>
+        `;
+      }
+
+      const bar = document.getElementById('tracker-bar');
+      const status = document.getElementById('tracker-status');
+      if (bar) bar.style.width = pct + '%';
+      if (status) status.textContent = `$${revenue.toLocaleString('en-US')} USD acumulados de $1,000 USD (${pct}%)`;
+    }
+
+    function renderTasks() {
+      const container = document.getElementById('tasks-list');
+      if (!container) return;
+      container.innerHTML = tasks.map((t, idx) => `
+        <label class="flex items-start gap-3 bg-field p-3 rounded-xl border cursor-pointer hover:bg-hover transition">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${idx})" class="mt-1 size-4 accent-black rounded cursor-pointer" />
+          <span class="${t.done ? 'line-through text-fg-muted' : 'text-fg'}">${t.text}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleTask(idx) {
+      if (tasks[idx]) {
+        tasks[idx].done = !tasks[idx].done;
+        saveState();
+        renderTasks();
+      }
+    }
+
+    function loadExample(type) {
+      const examples = {
+        finanzas: {
+          skill: 'Organizar presupuestos personales, eliminar gastos hormiga y crear fondos de ahorro desde cero sin hojas complejas',
+          audience: 'Freelancers y trabajadores independientes con ingresos variables que llegan a fin de mes sin ahorros',
+          brand: 'Finanzas Claras',
+          channel: 'Perfil social + Mensajes Directos (DM) y WhatsApp',
+          desire: 'Riqueza (ganar más, ahorrar dinero o recuperar tiempo productivo)',
+          vehicle: 'Plantilla Notion de Presupuesto Cero Estrés + Guía Visual en Canva',
+          promise: 'Ordenar sus finanzas mensuales y detectar sus primeras fugas de dinero en 45 minutos',
+          price: '25'
+        },
+        fitness: {
+          skill: 'Diseñar rutinas de fuerza y movilidad de 30 minutos en casa sin equipamiento para personas ocupadas',
+          audience: 'Profesionales que trabajan 8+ horas sentados frente a la computadora y sufren rigidez o falta de energía',
+          brand: 'Cuerpo Activo en Casa',
+          channel: 'Perfil social + Mensajes Directos (DM) y WhatsApp',
+          desire: 'Salud (mejorar energía, cuerpo, sueño o calma mental)',
+          vehicle: 'Plan Visual de 4 Semanas en Canva + Mini-App Calculadora de Rutinas',
+          promise: 'Recuperar energía diaria y entrenar 30 minutos en casa 4 veces por semana sin pisar un gimnasio',
+          price: '27'
+        },
+        creativo: {
+          skill: 'Estructurar guiones cortos de alta retención y grabar videos nítidos desde casa con equipo mínimo',
+          audience: 'Especialistas, psicólogos y coaches que quieren atraer clientes con video corto sin bailar ni perder horas editando',
+          brand: 'Guión Directo Studio',
+          channel: 'Perfil social + Mensajes Directos (DM) y WhatsApp',
+          desire: 'Riqueza (ganar más, ahorrar dinero o recuperar tiempo productivo)',
+          vehicle: 'Bóveda en Notion con 60 Estructuras de Guiones + Mini-App Generadora de Ganchos',
+          promise: 'Escribir y grabar 10 videos listos para publicar en una sola mañana de 2 horas',
+          price: '29'
+        }
+      };
+
+      const ex = examples[type];
+      if (!ex) return;
+      document.getElementById('ex1-skill').value = ex.skill;
+      document.getElementById('ex1-audience').value = ex.audience;
+      document.getElementById('ex2-brand').value = ex.brand;
+      document.getElementById('ex2-channel').value = ex.channel;
+      document.getElementById('ex3-desire').value = ex.desire;
+      document.getElementById('ex3-vehicle').value = ex.vehicle;
+      document.getElementById('ex3-promise').value = ex.promise;
+      document.getElementById('roi-price').value = ex.price;
+      updateROI();
+      saveState();
+    }
+
+    function loadState() {
+      const raw = safeGet(DATA_STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const state = JSON.parse(raw);
+        if (state.skill !== undefined) document.getElementById('ex1-skill').value = state.skill;
+        if (state.audience !== undefined) document.getElementById('ex1-audience').value = state.audience;
+        if (state.brand !== undefined) document.getElementById('ex2-brand').value = state.brand;
+        if (state.channel !== undefined) document.getElementById('ex2-channel').value = state.channel;
+        if (state.desire !== undefined) document.getElementById('ex3-desire').value = state.desire;
+        if (state.vehicle !== undefined) document.getElementById('ex3-vehicle').value = state.vehicle;
+        if (state.promise !== undefined) document.getElementById('ex3-promise').value = state.promise;
+        if (state.price !== undefined) document.getElementById('roi-price').value = state.price;
+        if (state.sales !== undefined) document.getElementById('tracker-sales').value = state.sales;
+        if (Array.isArray(state.tasks) && state.tasks.length === tasks.length) tasks = state.tasks;
+      } catch (e) {}
+    }
+
+    function saveState() {
+      const state = {
+        skill: document.getElementById('ex1-skill')?.value || '',
+        audience: document.getElementById('ex1-audience')?.value || '',
+        brand: document.getElementById('ex2-brand')?.value || '',
+        channel: document.getElementById('ex2-channel')?.value || '',
+        desire: document.getElementById('ex3-desire')?.value || '',
+        vehicle: document.getElementById('ex3-vehicle')?.value || '',
+        promise: document.getElementById('ex3-promise')?.value || '',
+        price: document.getElementById('roi-price')?.value || '25',
+        sales: document.getElementById('tracker-sales')?.value || '0',
+        tasks
+      };
+      safeSet(DATA_STORAGE_KEY, JSON.stringify(state));
+      renderPrompt();
+      renderTitleLab();
+    }
+
+    const fiftyHooks = [
+      // 1. Conciencia del Problema (1-10)
+      { cat: 'problema', text: '1. Si sientes que trabajas todo el día en [tema] pero no ves avances reales, probablemente estás cometiendo este error silencioso:' },
+      { cat: 'problema', text: '2. La razón por la que la mayoría se rinde intentando [objetivo] en las primeras 2 semanas no es falta de disciplina. Es esto:' },
+      { cat: 'problema', text: '3. Nadie te dice lo frustrante que es [problema cotidiano] hasta que llevas meses intentando resolverlo por tu cuenta.' },
+      { cat: 'problema', text: '4. 5 señales claras de que tu forma actual de manejar [tema] te está haciendo perder tiempo y dinero:' },
+      { cat: 'problema', text: '5. Si hoy tuvieras que resolver [problema urgente] en menos de 48 horas sin presupuesto extra, ¿por dónde empezarías?' },
+      { cat: 'problema', text: '6. El costo oculto de seguir improvisando con [tema] cada semana (y cómo frenarlo hoy mismo):' },
+      { cat: 'problema', text: '7. Lo que desearía que alguien me hubiera explicado antes de perder meses intentando [resultado]:' },
+      { cat: 'problema', text: '8. ¿Te pasa que sabes exactamente qué deberías hacer con [tema], pero a la hora de ejecutar te quedas bloqueado?' },
+      { cat: 'problema', text: '9. El problema de consumir consejos sueltos sobre [tema] es que terminas con 20 pestañas abiertas y cero resultados.' },
+      { cat: 'problema', text: '10. Si llevas más de 3 meses atascado en [situación], lee esto antes de volver a intentarlo igual:' },
+      // 2. Errores Comunes y Mitos (11-20)
+      { cat: 'error', text: '11. Deja de hacer [error típico] si quieres lograr [resultado]. Esto es lo que realmente funciona en la mitad de tiempo:' },
+      { cat: 'error', text: '12. 3 consejos populares sobre [tema] que suenan muy bien en teoría pero te estancan en la práctica:' },
+      { cat: 'error', text: '13. El error #1 que veo en casi todos los que empiezan con [tema] (y la corrección de 5 minutos):' },
+      { cat: 'error', text: '14. Por qué comprar más [herramientas/cursos] no va a arreglar tu problema de [tema]:' },
+      { cat: 'error', text: '15. Creía que para lograr [resultado] necesitaba [mito común]. Me equivoqué por completo:' },
+      { cat: 'error', text: '16. Si todavía haces [hábito antiguo] para resolver [problema], estás trabajando el doble sin necesidad:' },
+      { cat: 'error', text: '17. La trampa del perfeccionismo en [tema]: por qué esperar a tener todo listo te está costando oportunidades:' },
+      { cat: 'error', text: '18. 4 cosas que dejé de hacer en [tema] y que multiplicaron mis resultados en 30 días:' },
+      { cat: 'error', text: '19. No es falta de talento en [tema]; es que estás aplicando un orden equivocado desde el paso 1:' },
+      { cat: 'error', text: '20. El mito más caro sobre [tema] que sigue frenando a gente con muchísimo potencial:' },
+      // 3. Proceso Paso a Paso (21-30)
+      { cat: 'proceso', text: '21. Así es exactamente como paso de [punto A] a [punto B] en 3 pasos simples (guárdalo para aplicarlo hoy):' },
+      { cat: 'proceso', text: '22. Mi checklist de 5 puntos antes de dar por terminado cualquier trabajo de [tema]:' },
+      { cat: 'proceso', text: '23. Cómo resolver [problema puntual] en menos de 30 minutos usando este esquema sencillo:' },
+      { cat: 'proceso', text: '24. La estructura exacta que uso cada semana para mantener [resultado] sin depender de la motivación:' },
+      { cat: 'proceso', text: '25. Si tuviera que empezar desde cero en [tema] hoy mismo, este sería mi plan exacto de 7 días:' },
+      { cat: 'proceso', text: '26. 4 preguntas rápidas para diagnosticar en 3 minutos qué está fallando en tu [proyecto/hábito]:' },
+      { cat: 'proceso', text: '27. El sistema minimalista de 1 sola página con el que organizo todo mi [tema]:' },
+      { cat: 'proceso', text: '28. Cómo convertir una tarea pesada de [tema] en una rutina automática de 15 minutos:' },
+      { cat: 'proceso', text: '29. Paso a paso: cómo logré [mini-resultado concreto] sin gastar un centavo en herramientas caras:' },
+      { cat: 'proceso', text: '30. Copia esta plantilla mental la próxima vez que te enfrentes a [situación difícil]:' },
+      // 4. Contraste y Verdades Incómodas (31-40)
+      { cat: 'contraste', text: '31. No necesitas [requisito complejo que todos creen]. Solo necesitas [vehículo simple] para resolver [problema].' },
+      { cat: 'contraste', text: '32. Diferencia entre alguien que solo consume teoría sobre [tema] y alguien que vive de ello:' },
+      { cat: 'contraste', text: '33. Un sistema simple que usas todos los días vale 10 veces más que un método complejo que abandonas el martes.' },
+      { cat: 'contraste', text: '34. Antes: [situación caótica]. Después de aplicar [mecanismo propio]: [resultado claro y medible].' },
+      { cat: 'contraste', text: '35. No necesitas 10,000 seguidores para monetizar lo que sabes; necesitas resolver un problema real para 20 personas.' },
+      { cat: 'contraste', text: '36. Mientras todos complican [tema] con tecnicismos, los que obtienen resultados hacen estas 3 cosas básicas:' },
+      { cat: 'contraste', text: '37. Tener conocimientos y no empaquetarlos es como tener una tienda cerrada con mercancía adentro.' },
+      { cat: 'contraste', text: '38. Lo que parece “suerte” en [tema] casi siempre es tener una estructura probada detrás:' },
+      { cat: 'contraste', text: '39. Deja de medir tu avance por cuánto tiempo trabajas y empieza a medirlo por los activos que construyes.' },
+      { cat: 'contraste', text: '40. Si no puedes explicar tu solución en una frase clara, tu cliente tampoco entenderá por qué comprártela.' },
+      // 5. Prueba de Interés y Venta Suave (41-50)
+      { cat: 'venta', text: '41. Estoy preparando una guía/plantilla práctica para ayudarte a [promesa] este mes. Comenta “YO” si quieres verla primero.' },
+      { cat: 'venta', text: '42. Llevo semanas ordenando todo lo que sé sobre [tema] en un solo sistema listo para usar. Te muestro cómo quedó por dentro:' },
+      { cat: 'venta', text: '43. Busco a 5 personas que quieran resolver [problema] esta semana para probar mi nuevo recurso antes de abrirlo al público.' },
+      { cat: 'venta', text: '44. Acabo de actualizar [nombre del activo] con 3 plantillas nuevas para [resultado]. Si ya lo tienes, descárgalo gratis; si no, mira aquí:' },
+      { cat: 'venta', text: '45. Esta es la herramienta exacta que me hubiera ahorrado 6 meses de prueba y error en [tema]:' },
+      { cat: 'venta', text: '46. Si quieres dejar de improvisar con [tema] y tener el paso a paso ordenado en un solo lugar, revisa esto:' },
+      { cat: 'venta', text: '47. Hoy cierro el acceso fundador de [nombre del producto] antes de que suba a su precio regular. Aquí tienes los detalles:' },
+      { cat: 'venta', text: '48. Pregunta rápida para quienes luchan con [problema]: ¿preferirían una guía paso a paso o una plantilla automatizada?' },
+      { cat: 'venta', text: '49. Así es como [tipo de cliente] usó este sistema de 20 minutos para lograr [resultado concreto]:' },
+      { cat: 'venta', text: '50. Todo mi proceso para [promesa] empaquetado en un recurso simple que puedes aplicar hoy mismo:' }
+    ];
+
+    const ideasCategories = [
+      {
+        title: '1. Finanzas Personales y Dinero (1–20)',
+        items: [
+          'Plantilla Notion de presupuesto cero estrés y control de gastos hormiga.',
+          'Calculadora en Google Sheets para salir de deudas con método bola de nieve.',
+          'Guía Canva de 20 páginas: Finanzas claras para parejas que viven juntas.',
+          'Mini-app web calculadora de fondo de emergencia y libertad financiera.',
+          'Sistema mensual de ahorro automático para ingresos variables o freelancers.',
+          'Checklist de auditoría de suscripciones y fugas silenciosas de dinero.',
+          'Guía práctica para empezar a invertir desde cero con bajo capital.',
+          'Plantilla de control de tarjetas de crédito y fechas de corte sin intereses.',
+          'Manual de educación financiera básica para jóvenes en su primer empleo.',
+          'Cuaderno de metas de ahorro anual con retos visuales imprimibles.',
+          'Sistema de separación de cuentas bancarias para emprendedores individuales.',
+          'Guía para negociar deudas bancarias y reestructurar pagos paso a paso.',
+          'Plantilla de patrimonio neto y seguimiento trimestral de activos.',
+          'Mini-app simuladora de interés compuesto y retiro anticipado.',
+          'Guía de compras inteligentes y reducción del 25% en supermercado.',
+          'Kit de planificación financiera para futuros padres antes del nacimiento.',
+          'Manual para organizar impuestos básicos de trabajadores independientes.',
+          'Sistema de control financiero para estudiantes universitarios foráneos.',
+          'Guía de preparación financiera antes de renunciar a un empleo fijo.',
+          'Tablero Notion de múltiples fuentes de ingreso y metas mensuales.'
+        ]
+      },
+      {
+        title: '2. Negocios, Ventas y Freelance (21–40)',
+        items: [
+          'Mini-app calculadora de tarifas por hora y márgenes reales para freelancers.',
+          'Kit de 15 contratos y propuestas comerciales editables en Canva/Docs.',
+          'Guía práctica: Cómo conseguir tus primeros 5 clientes sin gastar en anuncios.',
+          'Bóveda de 60 guiones de mensajes directos y seguimientos de venta.',
+          'Sistema Notion CRM minimalista para gestionar prospectos y cierres.',
+          'Manual de objeciones de venta y respuestas naturales por WhatsApp.',
+          'Checklist de lanzamiento en 7 días para productos y servicios locales.',
+          'Guía para crear una oferta irresistible en una sola página de venta.',
+          'Plantilla de onboarding profesional para nuevos clientes de agencia.',
+          'Kit de identidad visual rápida y guía de marca en Canva para emprendedores.',
+          'Guía de atención al cliente y manejo de quejas para negocios pequeños.',
+          'Sistema de precios escalonados (Básico, Pro y Premium) para vender más.',
+          'Manual para pedir testimonios y casos de éxito que cierren ventas.',
+          'Plantilla de calendario editorial de 30 días para marcas de servicios.',
+          'Guía para subcontratar tus primeras tareas operativas sin perder calidad.',
+          'Mini-app generadora de propuestas de valor en una sola frase.',
+          'Checklist de auditoría de perfil de Instagram/LinkedIn para convertir visitas.',
+          'Guía de cierre de ventas sin llamadas (todo por chat y nota de voz).',
+          'Sistema de control de inventario y caja chica para pequeños comercios.',
+          'Manual para crear paquetes recurrentes y estabilizar ingresos mensuales.'
+        ]
+      },
+      {
+        title: '3. Productividad y Sistemas Notion (41–60)',
+        items: [
+          'Segundo Cerebro minimalista en Notion para capturar ideas y proyectos.',
+          'Sistema semanal de bloques de tiempo para trabajo profundo sin distracciones.',
+          'Plantilla Notion de gestión de tareas estilo “3 prioridades al día”.',
+          'Guía práctica de 15 páginas: Cómo recuperar 2 horas diarias en trabajo remoto.',
+          'Cuaderno imprimible en Canva de revisión semanal y planificación trimestral.',
+          'Sistema de organización digital para limpiar correo, archivos y escritorio.',
+          'Plantilla Notion para estudiantes: apuntes, exámenes y entregas en orden.',
+          'Protocolo de mañana y cierre de jornada para desconectar del trabajo.',
+          'Tracker visual de hábitos diarios con métricas mensuales en Notion/Sheets.',
+          'Guía para vencer la procrastinación crónica con micro-acciones de 10 min.',
+          'Sistema de gestión de lectura y resumen de libros accionables.',
+          'Plantilla de reuniones efectivas con agenda y acuerdos en 15 minutos.',
+          'Kit de delegación y manuales operativos (SOPs) para equipos pequeños.',
+          'Cuaderno de enfoque para personas con mente dispersa o TDAH adulto.',
+          'Sistema de planificación anual de objetivos personales y profesionales.',
+          'Plantilla Notion para organizar mudanzas, trámites y documentos vitales.',
+          'Guía de minimalismo digital para reducir uso de celular a menos de 2h.',
+          'Checklist diario de arranque rápido para emprendedores con poco tiempo.',
+          'Sistema de seguimiento de proyectos creativos de idea a publicación.',
+          'Planificador semanal híbrido (digital + hoja imprimible de escritorio).'
+        ]
+      },
+      {
+        title: '4. Inteligencia Artificial y Prompts (61–80)',
+        items: [
+          'Bóveda de 100 prompts operativos para redacción, ventas y análisis.',
+          'Guía práctica: Cómo crear tu primer asistente personalizado en ChatGPT o Claude.',
+          'Kit de prompts para convertir un video o audio en 10 piezas de contenido.',
+          'Manual paso a paso para crear mini-apps web con Gemini, ChatGPT o Claude.',
+          'Sistema de prompts para investigación de mercado y validación de nichos.',
+          'Guía de automatización de respuestas y soporte con IA para pequeños negocios.',
+          'Banco de prompts para redactar páginas de venta y correos de lanzamiento.',
+          'Manual para crear presentaciones y reportes ejecutivos en minutos con IA.',
+          'Kit de prompts para profesores y formadores (temarios, exámenes y rúbricas).',
+          'Guía de creación de imágenes y activos visuales consistentes con IA.',
+          'Sistema de prompts para resumir libros, estudios y documentos largos.',
+          'Bóveda de instrucciones para mejorar currículums y preparar entrevistas con IA.',
+          'Guía para usar IA como tutor personal de idiomas con práctica diaria.',
+          'Kit de prompts para abogados, contadores y consultores (borradores rápidos).',
+          'Manual para construir flujos de trabajo diarios combinando Notion + IA.',
+          'Sistema de prompts para generar guiones de video corto con alta retención.',
+          'Guía ética y práctica para no sonar robótico al escribir con IA.',
+          'Banco de prompts para análisis financiero y lectura de hojas de cálculo.',
+          'Kit de creación de cursos y guías digitales asistido por IA en 48 horas.',
+          'Manual de productividad con IA para dueños de negocios sin equipo técnico.'
+        ]
+      },
+      {
+        title: '5. Mini-Apps y Calculadoras Web (81–100)',
+        items: [
+          'Mini-app calculadora de precios y punto de equilibrio para productos digitales.',
+          'Mini-app generadora de ganchos y titulares para redes sociales.',
+          'Mini-app calculadora de calorías, macros y déficit calórico personalizado.',
+          'Mini-app de diagnóstico rápido de salud financiera en 10 preguntas.',
+          'Mini-app temporizador Pomodoro con lista de tareas y sonido ambiente.',
+          'Mini-app calculadora de costos y margen por porción para repostería/cocina.',
+          'Mini-app generadora de presupuestos rápidos descargables para freelancers.',
+          'Mini-app test de estilo de aprendizaje o personalidad para estudiantes.',
+          'Mini-app calculadora de dosis/riego y calendario para plantas de interior.',
+          'Mini-app simuladora de ahorro para enganche de casa o auto.',
+          'Mini-app generadora de rutinas de entrenamiento en casa según tiempo libre.',
+          'Mini-app calculadora de tarifas de envío y comisiones de marketplaces.',
+          'Mini-app cuaderno de gratitud y diario guiado con exportación a PDF.',
+          'Mini-app verificador de checklist pre-lanzamiento de productos.',
+          'Mini-app calculadora de hidratación y horarios de sueño óptimos.',
+          'Mini-app generadora de ideas de contenido según nicho y dolor del cliente.',
+          'Mini-app calculadora de conversión de medidas y recetas de panadería.',
+          'Mini-app tablero Kanban ligero que guarda tareas en el navegador.',
+          'Mini-app simuladora de hipoteca y amortización de pagos extra.',
+          'Mini-app asistente de entrevistas de validación de clientes paso a paso.'
+        ]
+      },
+      {
+        title: '6. Salud, Fitness y Nutrición (101–120)',
+        items: [
+          'Plan de entrenamiento en casa de 30 minutos sin equipo (4 semanas).',
+          'Recetario Canva de 45 comidas altas en proteína listas en 15 minutos.',
+          'Protocolo de 14 días para mejorar la calidad del sueño y energía diaria.',
+          'Guía de movilidad y alivio de dolor de espalda para trabajo de oficina.',
+          'Sistema de Batch Cooking semanal con lista de compras automatizada.',
+          'Plan de regreso al ejercicio después de meses o años de sedentarismo.',
+          'Guía práctica de nutrición antiinflamatoria y digestión ligera.',
+          'Reto de 21 días para reducir el azúcar añadido sin ansiedad.',
+          'Manual de postura y ergonomía para quienes trabajan 8h frente a pantalla.',
+          'Tracker Notion/PDF de progreso físico, medidas y marcas personales.',
+          'Guía de desayunos energéticos y rápidos para mañanas ocupadas.',
+          'Rutina de estiramientos de 10 minutos antes de dormir para descansar mejor.',
+          'Manual básico de lectura de etiquetas nutricionales en el supermercado.',
+          'Plan de entrenamiento de fuerza para principiantes en gimnasio (3 días/sem).',
+          'Recetario de snacks saludables y económicos para llevar al trabajo.',
+          'Guía de hidratación, electrolitos y recuperación muscular básica.',
+          'Protocolo de pausas activas cada 90 minutos para trabajadores remotos.',
+          'Manual de alimentación saludable con presupuesto ajustado.',
+          'Guía para preparar viandas/tuppers semanales sin repetir sabor.',
+          'Cuaderno de seguimiento para correr tus primeros 5 kilómetros desde cero.'
+        ]
+      },
+      {
+        title: '7. Psicología, Hábitos y Bienestar (121–140)',
+        items: [
+          'Cuaderno práctico Canva para gestionar ansiedad y sobrepensamiento diario.',
+          'Guía de comunicación asertiva y límites sanos en pareja y familia.',
+          'Protocolo de 30 días de escritura terapéutica para sanar tras una ruptura.',
+          'Manual de crianza respetuosa y rutinas tranquilas sin gritos en casa.',
+          'Sistema de construcción de hábitos atómicos con registro visual de 90 días.',
+          'Guía para superar el síndrome del impostor en profesionales y creativos.',
+          'Cuaderno de claridad vocacional y reinvención profesional después de los 30.',
+          'Manual de habilidades sociales y conversación natural para introvertidos.',
+          'Diario guiado de autoevaluación mensual, gratitud y enfoque mental.',
+          'Guía para manejar el agotamiento emocional (burnout) y recuperar calma.',
+          'Kit de herramientas de regulación emocional rápida en momentos de estrés.',
+          'Manual de acuerdos y convivencia sana para parejas que se mudan juntas.',
+          'Guía práctica para mejorar la autoestima basada en acciones diarias.',
+          'Cuaderno de ejercicios para soltar el perfeccionismo y empezar a actuar.',
+          'Protocolo de higiene mental: qué consumir y qué filtrar cada día.',
+          'Guía para tener conversaciones difíciles en el trabajo sin conflicto.',
+          'Sistema de revisión de fin de año y diseño de visión personal.',
+          'Manual de gestión del tiempo y culpa para madres/padres que trabajan.',
+          'Guía de mindfulness práctico de 5 minutos para personas inquietas.',
+          'Cuaderno de reconstrucción de confianza tras un fracaso laboral o personal.'
+        ]
+      },
+      {
+        title: '8. Creativos, Video, Diseño y Escritura (141–160)',
+        items: [
+          'Kit de iluminación y audio casero económico para grabar videos nítidos.',
+          'Banco de 60 estructuras de guiones cortos para Reels, TikTok y Shorts.',
+          'Guía para actores y creadores: cómo armar un reel y portafolio que destaque.',
+          'Paquete de preajustes de color (LUTs) y efectos de sonido limpios.',
+          'Sistema de 30 días para escribir y publicar tu primer libro corto o guía.',
+          'Plantillas de diseño editorial minimalista en Canva para marcas personales.',
+          'Manual de expresión vocal, dicción y presencia frente a cámara.',
+          'Checklist de preproducción para grabar 15 videos en una sola mañana.',
+          'Guía para crear y vender tus propios activos digitales como artista o escritor.',
+          'Cuaderno de ejercicios para desbloquear la creatividad y escribir a diario.',
+          'Manual de fotografía de producto con teléfono móvil y luz natural.',
+          'Kit de carruseles educativos en Canva listos para personalizar.',
+          'Guía de storytelling práctico para contar historias que conecten y vendan.',
+          'Sistema Notion para gestionar producción audiovisual, guiones y entregas.',
+          'Manual de edición rápida de video vertical para principiantes.',
+          'Guía de tipografía, jerarquía visual y paletas de color para no diseñadores.',
+          'Banco de ideas y disparadores creativos para escritores de ficción/no ficción.',
+          'Checklist técnico antes de publicar un podcast o episodio en YouTube.',
+          'Guía para transformar charlas, talleres o clases grabadas en productos.',
+          'Manual de marca personal para creativos que no quieren ser influencers.'
+        ]
+      },
+      {
+        title: '9. Carrera Profesional, Idiomas y Estudio (161–180)',
+        items: [
+          'Kit de CV minimalista en Canva/Docs + guía para pasar filtros automáticos.',
+          'Manual de preparación para entrevistas laborales con respuestas modelo.',
+          'Plan de 60 días para dominar inglés conversacional enfocado en trabajo.',
+          'Guía paso a paso para conseguir empleo remoto cobrando en moneda fuerte.',
+          'Sistema de estudio activo y memorización rápida para exámenes difíciles.',
+          'Guía de optimización de perfil de LinkedIn para atraer reclutadores.',
+          'Manual para negociar oferta salarial y beneficios con seguridad.',
+          'Plantilla Notion para organizar postulaciones, entrevistas y contactos.',
+          'Guía de transición de carrera hacia roles digitales sin empezar de cero.',
+          'Banco de vocabulario y frases clave para reuniones de negocios en inglés.',
+          'Manual para redactar tesis o proyectos finales universitarios sin bloqueo.',
+          'Guía de habilidades de comunicación ejecutiva y presentaciones claras.',
+          'Sistema de aprendizaje acelerado de cualquier habilidad nueva en 20 horas.',
+          'Checklist de los primeros 90 días en un nuevo puesto para destacar rápido.',
+          'Guía para crear un portafolio profesional aunque aún no tengas experiencia.',
+          'Manual de productividad y toma de apuntes digitales en clase o cursos.',
+          'Kit de correos profesionales para networking, seguimiento y postulación.',
+          'Guía para hablar en público y exponer proyectos sin miedo escénico.',
+          'Plan de estudio diario de 30 minutos para certificaciones técnicas.',
+          'Manual de marca profesional para consultores y especialistas independientes.'
+        ]
+      },
+      {
+        title: '10. Oficios, Hogar, Cocina y Estilo de Vida (181–200)',
+        items: [
+          'Recetario rentable de repostería sin gluten para vender desde casa.',
+          'Manual básico de carpintería y bricolaje para amueblar tu espacio.',
+          'Guía completa de cuidado de plantas de interior y rescate de hojas.',
+          'Sistema de orden y minimalismo del hogar habitación por habitación en 7 días.',
+          'Guía de adiestramiento básico y rutinas diarias para cachorros en casa.',
+          'Manual de Excel práctico desde cero hasta tablas dinámicas y reportes.',
+          'Guía de costura básica y arreglos de ropa en casa sin experiencia previa.',
+          'Planificador Notion/Canva de viajes económicos con presupuesto optimizado.',
+          'Recetario de panadería artesanal casera con ingredientes fáciles.',
+          'Guía de huerto urbano en balcón o espacios pequeños paso a paso.',
+          'Manual de mantenimiento preventivo del hogar y reparaciones básicas.',
+          'Sistema de menús mensuales familiares para ahorrar tiempo y dinero.',
+          'Guía de café de especialidad en casa (métodos de filtrado y molienda).',
+          'Checklist de organización para bodas o eventos familiares sin estrés.',
+          'Manual de limpieza ecológica y organización de despensa minimalista.',
+          'Guía básica de mecánica preventiva y cuidado del automóvil para conductores.',
+          'Recetario de bebidas naturales, infusiones y batidos funcionales.',
+          'Planificador de mudanza nacional o internacional con listas por caja.',
+          'Guía de fotografía familiar y recuerdos cotidianos con teléfono móvil.',
+          'Cuaderno de proyectos DIY y manualidades rentables para hacer en casa.'
+        ]
+      }
+    ];
+
+    function renderTitleLab() {
+      const container = document.getElementById('title-suggestions');
+      if (!container) return;
+      const ctx = getFormContext();
+      const rawVehicle = ctx.vehicle.startsWith('[') ? 'Sistema Práctico' : ctx.vehicle;
+      const rawPromise = ctx.promise.startsWith('[') ? 'logra resultados reales en menos tiempo' : ctx.promise;
+      const rawAudience = ctx.audience.startsWith('[') ? 'principiantes y profesionales' : ctx.audience;
+
+      const suggestions = [
+        {
+          tag: 'Directo al Resultado',
+          title: `${rawVehicle}: ${rawPromise}`,
+          sub: `La guía paso a paso diseñada para ${rawAudience} sin complicaciones técnicas.`
+        },
+        {
+          tag: 'Método Propietario',
+          title: `El Sistema de 7 Días para ${rawPromise}`,
+          sub: `Cómo aplicar ${rawVehicle} desde cero con plantillas listas para usar hoy mismo.`
+        },
+        {
+          tag: 'Anti-Fricción',
+          title: `${rawPromise} (Sin perder semanas improvisando)`,
+          sub: `Incluye ${rawVehicle} + hoja de ruta práctica para ${rawAudience}.`
+        }
+      ];
+
+      container.innerHTML = suggestions.map(s => `
+        <div class="bg-field p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <span class="font-mono text-ui-xs text-fg-muted">${s.tag}</span>
+            <div class="text-ui-sm text-fg">${s.title}</div>
+            <div class="text-body-xs text-fg-muted">${s.sub}</div>
+          </div>
+          <button type="button" onclick="copyTextDirect(this, ${JSON.stringify(s.title + ' — ' + s.sub).replace(/"/g, '&quot;')})" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs shrink-0 cursor-pointer no-print">
+            Copiar
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function copyTextDirect(btn, text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const orig = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    function renderHooks() {
+      const list = document.getElementById('hooks-list');
+      const filter = document.getElementById('hook-filter')?.value || 'all';
+      if (!list) return;
+      const filtered = filter === 'all' ? fiftyHooks : fiftyHooks.filter(h => h.cat === filter);
+      list.innerHTML = filtered.map(h => `
+        <div class="bg-field p-3 rounded-xl border flex items-center justify-between gap-3">
+          <span class="text-fg">${h.text}</span>
+          <button type="button" onclick="copyTextDirect(this, ${JSON.stringify(h.text.replace(/^\d+\.\s*/, '')).replace(/"/g, '&quot;')})" class="h-7 px-2.5 rounded-button-sm bg-subtle border hover:bg-hover text-ui-xs text-fg shrink-0 cursor-pointer no-print">Copiar</button>
+        </div>
+      `).join('');
+    }
+
+    function renderIdeas200() {
+      const container = document.getElementById('ideas-200-container');
+      const countEl = document.getElementById('ideas-count');
+      if (!container) return;
+      const query = (document.getElementById('ideas-search')?.value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('ideas-category')?.value || 'all';
+
+      let totalShown = 0;
+      let html = '';
+
+      ideasCategories.forEach((cat, catIdx) => {
+        if (catFilter !== 'all' && String(catIdx) !== catFilter) return;
+        const startNum = catIdx * 20 + 1;
+        const matched = cat.items
+          .map((item, i) => ({ num: startNum + i, text: item }))
+          .filter(obj => !query || obj.text.toLowerCase().includes(query) || cat.title.toLowerCase().includes(query));
+
+        if (!matched.length) return;
+        totalShown += matched.length;
+
+        html += `
+          <div class="bg-subtle p-4 rounded-2xl border space-y-2.5">
+            <div class="text-ui-sm text-fg">${cat.title}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-body-xs">
+              ${matched.map(m => `
+                <div class="bg-field p-2.5 rounded-xl border flex items-start justify-between gap-2">
+                  <span class="text-fg-muted"><strong class="text-fg font-mono">${m.num}.</strong> ${m.text}</span>
+                  <button type="button" onclick="useIdeaInWorkbook(${JSON.stringify(m.text).replace(/"/g, '&quot;')})" title="Usar en mi Ejercicio 3" class="text-ui-xs text-success-fg hover:underline shrink-0 cursor-pointer no-print">Usar</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = '<div class="bg-subtle p-6 rounded-2xl border text-center text-body-sm text-fg-muted">No se encontraron ideas con ese filtro. Prueba otra palabra clave o selecciona "Todas las categorías".</div>';
+      }
+
+      container.innerHTML = html;
+      if (countEl) countEl.textContent = `Mostrando ${totalShown} de 200 ideas de activos digitales`;
+    }
+
+    function useIdeaInWorkbook(ideaText) {
+      const vehInput = document.getElementById('ex3-vehicle');
+      if (vehInput) {
+        vehInput.value = ideaText;
+        saveState();
+        goToStep(3);
+      }
+    }
+
+    function initApp() {
+      checkStoredAccess();
+      loadState();
+      updateROI();
+      renderPrompt();
+      renderTasks();
+      renderTitleLab();
+      renderHooks();
+      renderIdeas200();
+      applyStepVisibility(false);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
