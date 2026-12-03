@@ -42,7 +42,9 @@
             'danger-subtle': 'var(--danger-subtle)',
             success: 'var(--success)',
             'success-fg': 'var(--success-fg)',
-            'success-subtle': 'var(--success-subtle)'
+            'success-subtle': 'var(--success-subtle)',
+            brandGreen: '#22C55E',
+            brandGreenDeep: '#16A34A'
           },
           fontFamily: {
             sans: ['"InterVariable"', '"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -57,6 +59,7 @@
             xl: '10px',
             '2xl': '13px',
             '3xl': '19px',
+            pill: '9999px',
             button: '8px',
             'button-sm': '6px'
           },
@@ -69,6 +72,120 @@
             sm: 'var(--ds-shadow-sm)',
             md: 'var(--ds-shadow-md)'
           }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --canvas: #FAFAFA;
+      --inverse: #0A0A0A;
+      --inverse-hover: #1B1B1B;
+      --subtle: #F4F4F5;
+      --tray: #E4E4E7;
+      --surface: #FFFFFF;
+      --raised: #FFFFFF;
+      --floating: #FFFFFF;
+      --field: #FFFFFF;
+      --control: #FFFFFF;
+      --control-hover: #F4F4F5;
+      --field-line: #E4E4E7;
+      --hover: rgb(10 10 10 / 0.04);
+      --fg: #0A0A0A;
+      --fg-muted: #52525B;
+      --fg-subtle: #A1A1AA;
+      --fg-inverse: #FFFFFF;
+      --line-focus: #0A0A0A;
+      --line-strong: #D4D4D8;
+      --line: #ECECEE;
+      --primary: #0A0A0A;
+      --primary-hover: #27272A;
+      --primary-foreground: #FFFFFF;
+      --primary-subtle: rgb(10 10 10 / 0.06);
+      --danger: #FB2C36;
+      --danger-fg: #82181A;
+      --danger-subtle: #FEF2F2;
+      --success: #16A34A;
+      --success-fg: #15803D;
+      --success-subtle: #F0FDF4;
+      --ds-shadow-xs: 0 0.5px 1px 0px rgb(0 0 0 / 0.088);
+      --ds-shadow-sm: 0 1px 2px 0px rgb(0 0 0 / 0.1);
+      --ds-shadow-md: 0 4px 8px 0px rgb(0 0 0 / 0.175);
+      --ds-shadow-field: 0 0.5px 1px 0px rgb(0 0 0 / 0.088);
+      --ds-shadow-control: 0 0.5px 1px 0px rgb(0 0 0 / 0.088);
+      --ds-shadow-button: 0 0 0 1px rgb(10 10 10 / 0.08), 0 1px 2px 0 rgb(10 10 10 / 0.12);
+      --ds-shadow-primary: inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 0 0 1px #0A0A0A, 0 1px 2px 0 rgb(10 10 10 / 0.24), 0 3px 6px -2px rgb(10 10 10 / 0.2);
+    }
+
+    html.dark {
+      --canvas: #0D0D0F;
+      --inverse: #FFFFFF;
+      --inverse-hover: #EEEEEE;
+      --subtle: #16161A;
+      --tray: #1E1E24;
+      --surface: #131316;
+      --raised: #1C1C21;
+      --floating: #24242B;
+      --field: #101013;
+      --control: #1C1C21;
+      --control-hover: #26262D;
+      --field-line: #27272A;
+      --hover: rgb(255 255 255 / 0.06);
+      --fg: #FAFAFA;
+      --fg-muted: #A1A1AA;
+      --fg-subtle: #71717A;
+      --fg-inverse: #0A0A0A;
+      --line-focus: #22C55E;
+      --line-strong: rgb(255 255 255 / 0.18);
+      --line: #222226;
+      --primary: #FAFAFA;
+      --primary-hover: #E4E4E7;
+      --primary-foreground: #0A0A0A;
+      --primary-subtle: rgb(255 255 255 / 0.08);
+      --danger: #FB2C36;
+      --danger-fg: #FFC9C9;
+      --danger-subtle: rgb(251 44 54 / 0.16);
+      --success: #22C55E;
+      --success-fg: #86EFAC;
+      --success-subtle: rgb(34 197 94 / 0.16);
+      --ds-shadow-xs: 0 0.5px 1px 0px rgb(0 0 0 / 0.26);
+      --ds-shadow-sm: 0 0 0 1px #27272A, 0 1px 2px 0px rgb(0 0 0 / 0.3);
+      --ds-shadow-md: 0 0 0 1px #3F3F46, 0 4px 8px 0px rgb(0 0 0 / 0.525);
+      --ds-shadow-field: inset 0 1px 2px 0px rgb(0 0 0 / 0.3);
+      --ds-shadow-control: 0 1px 2px 0px rgb(0 0 0 / 0.3);
+      --ds-shadow-button: 0 0 0 0.5px #3F3F46, 0 1px 2px 0 rgb(0 0 0 / 0.5);
+      --ds-shadow-primary: 0 0 0 0.5px #FAFAFA, 0 1px 2px 0 rgb(0 0 0 / 0.5);
+    }
+
+    *, ::before, ::after {
+      border-color: var(--line);
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      margin: 0;
+      background-color: var(--canvas);
+      color: var(--fg);
+      font-family: "InterVariable", "Inter", ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .dot-matrix-bg {
+      background-image: radial-gradient(var(--line-strong) 1.25px, transparent 1.25px);
+      background-size: 14px 14px;
+    }
+
+    .watermark-brand {
+      font-family: "InterDisplay", "Inter", sans-serif;
+      font-size: clamp(2rem, 8.8vw, 5.5rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--tray);
+      user-select: none;
+    }
         }
       }
     };
@@ -194,16 +311,16 @@
 <body class="bg-canvas text-fg min-h-screen">
 
   <!-- MURO DE ACCESO POST-CHECKOUT -->
-  <div id="access-gate" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+  <div id="access-gate" class="min-h-screen dot-matrix-bg flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md bg-surface rounded-3xl p-6 sm:p-8 shadow-md border space-y-6">
-      <div class="flex items-center justify-between">
-        <div class="inline-flex items-center gap-2 h-6 px-3 rounded-full bg-subtle border text-ui-xs text-fg-muted">
-          <span class="size-2 rounded-full bg-success"></span>
-          <span>Propiedad Digital · Acceso Privado</span>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center tracking-tight text-base text-fg">
+          <span class="font-bold">Propiedad</span><span class="font-light ml-1">Digital</span>
         </div>
-        <button type="button" onclick="toggleTheme()" class="h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">
-          Tema
-        </button>
+        <div class="inline-flex items-center gap-1.5 h-6 px-3 rounded-pill bg-success-subtle text-success-fg text-ui-xs">
+          <span class="size-1.5 rounded-full bg-brandGreenDeep"></span>
+          <span>Acceso Privado</span>
+        </div>
       </div>
 
       <div class="space-y-2">
@@ -212,7 +329,7 @@
         </div>
         <h1 class="text-heading-4 text-fg pt-1">Ingresa tu código de acceso</h1>
         <p class="text-body-sm text-fg-muted">
-          Introduce la clave entregada en tu recibo de compra para desbloquear el cuaderno interactivo, los 4 prompts conectados, los 50 ganchos y el directorio de 200 activos digitales.
+          Introduce la clave entregada en tu recibo de compra para desbloquear los <strong>7 módulos guiados</strong> y tus <strong>3 bonos de ejecución inmediata</strong> (Directorio de 200 activos, Bóveda de DMs y 50 Ganchos Orgánicos).
         </p>
       </div>
 
@@ -224,14 +341,14 @@
         <div id="access-error" class="hidden rounded-xl bg-danger-subtle text-danger-fg px-3.5 py-2.5 text-body-xs">
           Código inválido. Verifica la clave incluida en tu comprobante de compra.
         </div>
-        <button type="submit" class="w-full h-11 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover active:scale-[0.99] transition text-ui-sm cursor-pointer">
+        <button type="submit" class="w-full h-11 px-5 rounded-pill bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover active:scale-[0.99] transition text-ui-sm cursor-pointer">
           Desbloquear sistema completo
         </button>
       </form>
 
       <div class="pt-2 border-t text-body-xs text-fg-muted flex items-center justify-between gap-2">
         <span>¿Ya compraste? Revisa tu correo de confirmación.</span>
-        <span class="font-mono text-fg-subtle">v2.0</span>
+        <span class="font-mono text-fg-subtle">Edición 2.0</span>
       </div>
     </div>
   </div>
@@ -239,22 +356,24 @@
   <!-- CONTENIDO PRINCIPAL DESBLOQUEADO -->
   <div id="main-app" class="hidden">
     <!-- Barra superior -->
-    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur shadow-sm no-print">
+    <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur border-b no-print">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="size-2.5 rounded-full bg-success shrink-0"></span>
-          <span class="text-ui-sm text-fg truncate">Propiedad Digital</span>
-          <span class="hidden sm:inline-flex items-center h-5 px-2 rounded-full bg-subtle border text-ui-xs font-mono text-fg-muted">Activo</span>
+          <span class="tracking-tight text-base sm:text-lg text-fg truncate"><span class="font-bold">Propiedad</span><span class="font-light ml-1">Digital</span></span>
+          <span class="hidden sm:inline-flex items-center gap-1.5 h-5 px-2.5 rounded-pill bg-success-subtle text-success-fg text-ui-xs font-mono">
+            <span class="size-1.5 rounded-full bg-brandGreenDeep"></span>
+            Activo
+          </span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="window.print()" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">
-            Guardar PDF
+          <a href="#seccion-bonos" class="h-8 px-3 rounded-pill bg-success-subtle text-success-fg border border-brandGreenDeep/25 hover:opacity-90 text-ui-xs inline-flex items-center gap-1">
+            <span>★ 3 Bonos</span>
+          </a>
+          <button type="button" onclick="window.print()" class="h-8 px-3 rounded-pill bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">
+            PDF
           </button>
-          <button type="button" onclick="toggleTheme()" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">
-            <span id="theme-label">Oscuro</span>
-          </button>
-          <button type="button" onclick="lockApp()" class="h-8 px-3 rounded-button-sm bg-subtle border text-fg-muted hover:text-fg text-ui-xs cursor-pointer">
-            Bloquear
+          <button type="button" onclick="lockApp()" class="h-8 px-3 rounded-pill bg-subtle border text-fg-muted hover:text-fg text-ui-xs cursor-pointer">
+            Salir
           </button>
         </div>
       </div>
@@ -263,65 +382,68 @@
     <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
       <!-- Portada y Navegación -->
-      <section class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+      <section class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border space-y-5">
         <div class="space-y-2">
-          <span class="font-mono text-ui-xs text-success-fg uppercase">Sistema Operativo de Ejecución · Propiedad Digital</span>
+          <div class="inline-flex items-center gap-2 h-6 px-3 rounded-pill bg-success-subtle text-success-fg font-mono text-ui-xs">
+            <span class="size-1.5 rounded-full bg-brandGreenDeep"></span>
+            <span>Sistema Central (7 Módulos) + 3 Bonos de Ejecución Inmediata</span>
+          </div>
           <h1 class="text-heading-2 text-fg">De lo que sabes a tu primer activo digital escalable</h1>
           <p class="text-body-md text-fg-muted">
-            No necesitas descubrir “la idea que va a cambiar tu vida”. Solo necesitas encontrar una idea suficientemente buena para probarla en 48 horas, empaquetarla en <strong>Canva, Notion o una mini-app con IA</strong> y lanzarla en 7 días.
+            No necesitas más ideas. Avanza paso a paso por los <strong>7 módulos del sistema</strong> para validar tu oferta en 48 horas, empaquetarla en los mejores formatos y lanzarla en 7 días —y usa tus <strong>3 bonos incluidos</strong> en cualquier momento.
           </p>
         </div>
 
-        <!-- Barra de Modo Guiado (Uno por Uno) -->
+        <!-- Barra de Modo Guiado (7 Pasos del Sistema Central) -->
         <div class="bg-subtle rounded-2xl p-4 border space-y-3 no-print">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-0.5">
-              <div class="text-ui-sm text-fg">🧭 Ruta Guiada: Avanza un bloque a la vez</div>
-              <p id="step-progress-label" class="text-body-xs text-fg-muted">Estás en el <strong>Paso 1 de 7</strong> · Empieza eligiendo tu habilidad y cliente ideal.</p>
+              <div class="text-ui-sm text-fg">🧭 Sistema Central · 7 Módulos Guiados</div>
+              <p id="step-progress-label" class="text-body-xs text-fg-muted">Estás en el <strong>Módulo 1 de 7</strong> · Empieza eligiendo tu habilidad y cliente ideal.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" id="btn-mode-guided" onclick="setViewMode('guided')" class="h-8 px-3 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer">
-                Uno por uno (Recomendado)
+              <button type="button" id="btn-mode-guided" onclick="setViewMode('guided')" class="h-8 px-3 rounded-pill bg-primary text-primary-foreground text-ui-xs cursor-pointer">
+                Uno por uno
               </button>
-              <button type="button" id="btn-mode-all" onclick="setViewMode('all')" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">
-                Ver todo junto
+              <button type="button" id="btn-mode-all" onclick="setViewMode('all')" class="h-8 px-3 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">
+                Ver los 7 juntos
               </button>
             </div>
           </div>
           <div class="w-full h-2 rounded-full bg-field border overflow-hidden">
-            <div id="step-progress-bar" class="h-full bg-success transition-all duration-300" style="width: 14%"></div>
+            <div id="step-progress-bar" class="h-full bg-brandGreenDeep transition-all duration-300" style="width: 14%"></div>
           </div>
-          <nav aria-label="Índice de pasos" class="pt-1 flex flex-wrap gap-1.5">
-            <button type="button" data-step-nav="1" onclick="goToStep(1)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer">Paso 1 · Talento</button>
-            <button type="button" data-step-nav="2" onclick="goToStep(2)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 2 · Canal</button>
-            <button type="button" data-step-nav="3" onclick="goToStep(3)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 3 · Oferta y Formato</button>
-            <button type="button" data-step-nav="4" onclick="goToStep(4)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 4 · Título</button>
-            <button type="button" data-step-nav="5" onclick="goToStep(5)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 5 · Prompts IA</button>
-            <button type="button" data-step-nav="6" onclick="goToStep(6)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 6 · Validar y Ganchos</button>
-            <button type="button" data-step-nav="7" onclick="goToStep(7)" class="step-nav-btn h-7 px-2.5 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer">Paso 7 · Lanzar + 200 Ideas</button>
+          <nav aria-label="Índice de módulos" class="pt-1 flex flex-wrap gap-1.5">
+            <button type="button" data-step-nav="1" onclick="goToStep(1)" class="step-nav-btn h-7 px-2.5 rounded-pill bg-primary text-primary-foreground text-ui-xs cursor-pointer">01 · 8 Principios y Talento</button>
+            <button type="button" data-step-nav="2" onclick="goToStep(2)" class="step-nav-btn h-7 px-2.5 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">02 · Canal Propio</button>
+            <button type="button" data-step-nav="3" onclick="goToStep(3)" class="step-nav-btn h-7 px-2.5 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">03 · Formatos y $1K</button>
+            <button type="button" data-step-nav="4" onclick="goToStep(4)" class="step-nav-btn h-7 px-2.5 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">04 · Lab. Títulos</button>
+            <button type="button" data-step-nav="5" onclick="goToStep(5)" class="step-nav-btn h-7 px-2.5 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">05 · 4 Prompts</button>
+            <button type="button" data-step-nav="6" onclick="goToStep(6)" class="step-nav-btn h-7 px-2.5 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">06 · Radar Global</button>
+            <button type="button" data-step-nav="7" onclick="goToStep(7)" class="step-nav-btn h-7 px-2.5 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">07 · Sprint y Tablero</button>
           </nav>
         </div>
 
         <!-- Barra anti-bloqueo con ejemplos precargados -->
         <div class="bg-subtle rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
           <div class="text-body-xs text-fg-muted">
-            <strong class="text-fg">¿Te quedaste en blanco?</strong> Carga un caso real en 1 clic o explora el <button type="button" onclick="goToStep(7)" class="underline text-fg font-medium cursor-pointer">Bono de 200 ideas</button>:
+            <strong class="text-fg">¿Te quedaste en blanco?</strong> Carga un caso real en 1 clic o abre tu <a href="#bono-1" class="underline text-success-fg font-medium">Bono 1 (200 ideas)</a>:
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
-            <button type="button" onclick="loadExample('finanzas')" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">Ej. Finanzas</button>
-            <button type="button" onclick="loadExample('fitness')" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">Ej. Fitness</button>
-            <button type="button" onclick="loadExample('creativo')" class="h-8 px-3 rounded-button-sm bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">Ej. Creativo/IA</button>
+            <button type="button" onclick="loadExample('finanzas')" class="h-8 px-3 rounded-pill bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">Ej. Finanzas</button>
+            <button type="button" onclick="loadExample('fitness')" class="h-8 px-3 rounded-pill bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">Ej. Fitness</button>
+            <button type="button" onclick="loadExample('creativo')" class="h-8 px-3 rounded-pill bg-control text-fg shadow-button hover:bg-control-hover text-ui-xs cursor-pointer">Ej. Creativo/IA</button>
           </div>
         </div>
       </section>
 
-      <!-- FASE 1 -->
-      <section id="fase-1" data-step="1" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-        <div class="rounded-2xl bg-success-subtle border border-success/30 px-4 py-3 flex items-center justify-between gap-3">
-          <span class="font-mono text-ui-xs text-success-fg uppercase">▶ EMPIEZA AQUÍ · PASO 1 DE 7 — TU ACCIÓN: LLENA EL EJERCICIO 1 (2 MINUTOS)</span>
+      <!-- MÓDULO 01 -->
+      <section id="fase-1" data-step="1" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border space-y-6">
+        <div class="rounded-2xl bg-success-subtle border border-brandGreenDeep/25 px-4 py-3 flex items-center justify-between gap-3">
+          <span class="font-mono text-ui-xs text-success-fg uppercase">▶ MÓDULO 01 DE 07 — ACCIÓN: DEFINE TU HABILIDAD Y CLIENTE IDEAL</span>
         </div>
         <div class="space-y-1.5">
-          <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 01 · Extracción de Talento y 8 Principios</span>
+          <span class="font-mono text-ui-xs text-success-fg uppercase">Módulo 01 · Los 8 Principios y el Mapa de Vehículos Digitales</span>
           <h2 class="text-heading-4 text-fg">Define qué sabes hacer y a quién vas a ayudar primero</h2>
           <p class="text-body-md text-fg-muted">No necesitas ser el gurú número uno del mundo: solo necesitas <strong>ir un paso por delante de la persona a la que ayudas</strong> y empaquetar ese camino en un activo propio.</p>
         </div>
@@ -372,19 +494,19 @@
         </details>
 
         <div class="pt-2 flex justify-end no-print">
-          <button type="button" onclick="goToStep(2)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
-            Listo · Continuar al Paso 2 (Tu Canal) →
+          <button type="button" onclick="goToStep(2)" class="h-10 px-5 rounded-pill bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Módulo 02 →
           </button>
         </div>
       </section>
 
-      <!-- FASE 2 -->
-      <section id="fase-2" data-step="2" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+      <!-- MÓDULO 02 -->
+      <section id="fase-2" data-step="2" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border space-y-6">
         <div class="rounded-2xl bg-subtle border px-4 py-3 flex items-center justify-between gap-3">
-          <span class="font-mono text-ui-xs text-fg uppercase">▶ PASO 2 DE 7 — TU ACCIÓN: ELIGE TU NOMBRE Y CANAL DE CONTACTO (1 MINUTO)</span>
+          <span class="font-mono text-ui-xs text-fg uppercase">▶ MÓDULO 02 DE 07 — ACCIÓN: ELIGE TU NOMBRE Y CANAL DE CONTACTO</span>
         </div>
         <div class="space-y-1.5">
-          <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 02 · Propiedad Propia y Canal de Distribución</span>
+          <span class="font-mono text-ui-xs text-success-fg uppercase">Módulo 02 · Propiedad Propia y Canal de Distribución</span>
           <h2 class="text-heading-4 text-fg">Define tu identidad y dónde vas a conversar con compradores</h2>
           <p class="text-body-md text-fg-muted">Tu conocimiento necesita un hogar propio. Puedes operar con tu nombre personal o bajo una marca editorial temática, y distribuir desde un canal simple sin complicaciones técnicas.</p>
         </div>
@@ -409,20 +531,20 @@
         </div>
 
         <div class="pt-2 flex items-center justify-between gap-3 no-print">
-          <button type="button" onclick="goToStep(1)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
-          <button type="button" onclick="goToStep(3)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
-            Listo · Continuar al Paso 3 (Oferta y Precio) →
+          <button type="button" onclick="goToStep(1)" class="h-10 px-4 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Anterior</button>
+          <button type="button" onclick="goToStep(3)" class="h-10 px-5 rounded-pill bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Módulo 03 →
           </button>
         </div>
       </section>
 
-      <!-- FASE 3 -->
-      <section id="fase-3" data-step="3" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+      <!-- MÓDULO 03 -->
+      <section id="fase-3" data-step="3" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border space-y-6">
         <div class="rounded-2xl bg-subtle border px-4 py-3 flex items-center justify-between gap-3">
-          <span class="font-mono text-ui-xs text-fg uppercase">▶ PASO 3 DE 7 — TU ACCIÓN: DEFINE EL FORMATO, LA PROMESA Y EL PRECIO</span>
+          <span class="font-mono text-ui-xs text-fg uppercase">▶ MÓDULO 03 DE 07 — ACCIÓN: FORMATO, PROMESA Y ECUACIÓN $1,000 USD</span>
         </div>
         <div class="space-y-1.5">
-          <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 03 · Ingeniería de Oferta, Canva/Notion/Mini-Apps y Ecuación $1K</span>
+          <span class="font-mono text-ui-xs text-success-fg uppercase">Módulo 03 · Los Mejores Formatos y La Ecuación de los Primeros $1,000 USD</span>
           <h2 class="text-heading-4 text-fg">Empaqueta tu solución y ponle números reales antes de producir</h2>
           <p class="text-body-md text-fg-muted">Todo activo digital rentable resuelve un problema anclado en uno de los <strong>3 grandes deseos eternos</strong> (Riqueza/Ahorro, Salud/Energía o Relaciones/Estatus) y entrega un resultado medible.</p>
         </div>
@@ -492,21 +614,21 @@
         </div>
 
         <div class="pt-2 flex items-center justify-between gap-3 no-print">
-          <button type="button" onclick="goToStep(2)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
-          <button type="button" onclick="goToStep(4)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
-            Listo · Continuar al Paso 4 (Elegir Título) →
+          <button type="button" onclick="goToStep(2)" class="h-10 px-4 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Anterior</button>
+          <button type="button" onclick="goToStep(4)" class="h-10 px-5 rounded-pill bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Módulo 04 →
           </button>
         </div>
       </section>
 
-      <!-- LABORATORIO ESPECIALIZADO DE TÍTULOS Y SUBTÍTULOS -->
-      <section id="lab-titulos" data-step="4" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+      <!-- MÓDULO 04: LABORATORIO DE TÍTULOS Y SUBTÍTULOS -->
+      <section id="lab-titulos" data-step="4" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border space-y-6">
         <div class="rounded-2xl bg-subtle border px-4 py-3 flex items-center justify-between gap-3">
-          <span class="font-mono text-ui-xs text-fg uppercase">▶ PASO 4 DE 7 — TU ACCIÓN: COPIA EL TÍTULO Y SUBTÍTULO DE TU PRODUCTO</span>
+          <span class="font-mono text-ui-xs text-fg uppercase">▶ MÓDULO 04 DE 07 — ACCIÓN: ELIGE EL TÍTULO Y SUBTÍTULO DE TU PRODUCTO</span>
         </div>
         <div class="space-y-1.5">
-          <span class="font-mono text-ui-xs text-success-fg uppercase">★ Apartado Especializado · Naming y Posicionamiento</span>
-          <h2 class="text-heading-4 text-fg">Laboratorio de Títulos y Subtítulos para tu Producto Digital</h2>
+          <span class="font-mono text-ui-xs text-success-fg uppercase">Módulo 04 · Laboratorio de Títulos y Subtítulos</span>
+          <h2 class="text-heading-4 text-fg">Elige un nombre claro que se venda solo</h2>
           <p class="text-body-md text-fg-muted">Un buen título detiene el desplazamiento; un buen subtítulo explica <strong>qué es, para quién es y qué resultado entrega</strong> sin humo. Elige una de estas opciones generadas con tus datos:</p>
         </div>
 
@@ -547,20 +669,20 @@
         </details>
 
         <div class="pt-2 flex items-center justify-between gap-3 no-print">
-          <button type="button" onclick="goToStep(3)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
-          <button type="button" onclick="goToStep(5)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
-            Listo · Continuar al Paso 5 (Prompts de IA) →
+          <button type="button" onclick="goToStep(3)" class="h-10 px-4 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Anterior</button>
+          <button type="button" onclick="goToStep(5)" class="h-10 px-5 rounded-pill bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Módulo 05 →
           </button>
         </div>
       </section>
 
-      <!-- FASE 4: LOS 4 SISTEMAS DE PROMPTS CONECTADOS -->
-      <section id="fase-4" data-step="5" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+      <!-- MÓDULO 05: LOS 4 SISTEMAS DE PROMPTS CONECTADOS -->
+      <section id="fase-4" data-step="5" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border space-y-6">
         <div class="rounded-2xl bg-subtle border px-4 py-3 flex items-center justify-between gap-3">
-          <span class="font-mono text-ui-xs text-fg uppercase">▶ PASO 5 DE 7 — TU ACCIÓN: COPIA EL PROMPT 1 Y PÉGALO EN TU IA</span>
+          <span class="font-mono text-ui-xs text-fg uppercase">▶ MÓDULO 05 DE 07 — ACCIÓN: COPIA EL PROMPT 1 Y PÉGALO EN TU IA</span>
         </div>
         <div class="space-y-1.5">
-          <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 04 · Los 4 Sistemas de Instrucción para tu IA</span>
+          <span class="font-mono text-ui-xs text-success-fg uppercase">Módulo 05 · 4 Sistemas de Prompts Conectados</span>
           <h2 class="text-heading-4 text-fg">Prompts operativos conectados a tus ejercicios</h2>
           <p class="text-body-md text-fg-muted">Empieza copiando el <strong>Prompt 1</strong> en ChatGPT, Claude o Gemini para armar el índice exacto de tu producto; luego usa los Prompts 2, 3 y 4 conforme avances.</p>
         </div>
@@ -583,71 +705,49 @@
         </div>
 
         <div class="pt-2 flex items-center justify-between gap-3 no-print">
-          <button type="button" onclick="goToStep(4)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
-          <button type="button" onclick="goToStep(6)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
-            Listo · Continuar al Paso 6 (Validar y Ganchos) →
+          <button type="button" onclick="goToStep(4)" class="h-10 px-4 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Anterior</button>
+          <button type="button" onclick="goToStep(6)" class="h-10 px-5 rounded-pill bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Módulo 06 →
           </button>
         </div>
       </section>
 
-      <!-- FASE 5: VALIDACIÓN, BÓVEDA DE MENSAJES Y 50 GANCHOS -->
-      <section id="fase-5" data-step="6" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+      <!-- MÓDULO 06: RADAR DE VALIDACIÓN Y PLATAFORMAS GLOBALES -->
+      <section id="fase-5" data-step="6" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border space-y-6">
         <div class="rounded-2xl bg-subtle border px-4 py-3 flex items-center justify-between gap-3">
-          <span class="font-mono text-ui-xs text-fg uppercase">▶ PASO 6 DE 7 — TU ACCIÓN: PUBLICA 1 GANCHO Y ENVÍA 10 MENSAJES</span>
+          <span class="font-mono text-ui-xs text-fg uppercase">▶ MÓDULO 06 DE 07 — ACCIÓN: VALIDA POR CONCIENCIA Y ACTIVA TU COBRO GLOBAL</span>
         </div>
         <div class="space-y-1.5">
-          <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 05 · Validación Real, Bóveda de Mensajes y 50 Ganchos Orgánicos</span>
-          <h2 class="text-heading-4 text-fg">Valida con tu audiencia (o grupos abiertos) antes de producir de más</h2>
+          <span class="font-mono text-ui-xs text-success-fg uppercase">Módulo 06 · Radar de Validación y Plataformas Globales</span>
+          <h2 class="text-heading-4 text-fg">Valida con tu contenido (o grupos abiertos) y cobra en dólares en todo el mundo</h2>
           <p class="text-body-md text-fg-muted">
-            El escenario ideal es cuando <strong>ya creas contenido alrededor de tu cliente ideal</strong> y quieres monetizarlo sirviendo mejor a tu audiencia mediante el <strong>Embudo de Conciencia</strong>. Si aún empiezas desde cero, aplica estos mismos mensajes en <strong>grupos abiertos de Facebook</strong> o comunidades de tu tema.
+            El escenario ideal es cuando <strong>ya creas contenido alrededor de tu cliente ideal</strong> y quieres monetizarlo sirviendo mejor a tu audiencia mediante el <strong>Embudo de Conciencia</strong>. Si aún empiezas desde cero, aplica la validación en <strong>grupos abiertos de Facebook</strong> o comunidades de tu tema (tienes los guiones exactos abajo en tu <a href="#bono-2" class="underline text-success-fg font-medium">Bono 2</a> y <a href="#bono-3" class="underline text-success-fg font-medium">Bono 3</a>).
           </p>
         </div>
 
-        <!-- Bóveda de Mensajes Directos -->
-        <div class="bg-subtle rounded-2xl p-5 border-2 border-primary/15 space-y-3">
-          <div class="text-ui-sm text-fg">💌 1º Copia tu Mensaje Directo (Bóveda de DMs y Seguimientos)</div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-body-xs">
-            <div class="bg-field p-3.5 rounded-xl border space-y-2">
-              <div class="font-mono text-fg-muted">1. Apertura de Validación (DM / WhatsApp)</div>
-              <p class="text-fg">“Hola [Nombre], vi tu comentario sobre [problema]. Estoy armando una guía/plantilla práctica para resolver exactamente eso en menos tiempo. ¿Qué es lo que más se te complica hoy de [tema]?”</p>
-              <button type="button" onclick="copyTextDirect(this, 'Hola [Nombre], vi tu comentario sobre [problema]. Estoy armando una guía/plantilla práctica para resolver exactamente eso en menos tiempo. ¿Qué es lo que más se te complica hoy de [tema]?')" class="h-7 px-2.5 rounded-button-sm bg-subtle border text-ui-xs text-fg cursor-pointer no-print">Copiar</button>
-            </div>
-            <div class="bg-field p-3.5 rounded-xl border space-y-2">
-              <div class="font-mono text-fg-muted">2. Oferta Fundador (Tras responder)</div>
-              <p class="text-fg">“Justo por eso lo estoy creando. Esta semana libero las primeras 10 copias a precio fundador ($[Precio] USD) para quienes me den su opinión real al usarlo. ¿Te paso el enlace cuando esté listo el viernes?”</p>
-              <button type="button" onclick="copyTextDirect(this, 'Justo por eso lo estoy creando. Esta semana libero las primeras 10 copias a precio fundador ($[Precio] USD) para quienes me den su opinión real al usarlo. ¿Te paso el enlace cuando esté listo el viernes?')" class="h-7 px-2.5 rounded-button-sm bg-subtle border text-ui-xs text-fg cursor-pointer no-print">Copiar</button>
-            </div>
-            <div class="bg-field p-3.5 rounded-xl border space-y-2">
-              <div class="font-mono text-fg-muted">3. Seguimiento Suave (A las 48 horas)</div>
-              <p class="text-fg">“Hola [Nombre], paso rápido por aquí porque hoy cierro el acceso fundador de [Nombre del Activo] antes de pasarlo a su precio regular. Te dejo el link por si aún quieres aprovecharlo: [Enlace]”</p>
-              <button type="button" onclick="copyTextDirect(this, 'Hola [Nombre], paso rápido por aquí porque hoy cierro el acceso fundador de [Nombre del Activo] antes de pasarlo a su precio regular. Te dejo el link por si aún quieres aprovecharlo: [Enlace]')" class="h-7 px-2.5 rounded-button-sm bg-subtle border text-ui-xs text-fg cursor-pointer no-print">Copiar</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Kit de 50 Ganchos Orgánicos -->
+        <!-- Guía de Embudo de Conciencia -->
         <div class="bg-subtle rounded-2xl p-5 border space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="text-ui-sm text-fg">🧲 2º Elige 1 Gancho Orgánico para publicar hoy (50 opciones)</div>
-              <p class="text-body-xs text-fg-muted">Filtra por etapa del Embudo de Conciencia y reemplaza los corchetes con tu tema.</p>
+          <div class="text-ui-sm text-fg">🎯 Cómo validar según las 5 etapas del Embudo de Conciencia</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-body-xs text-fg-muted">
+            <div class="bg-field p-3.5 rounded-xl border space-y-1">
+              <div class="font-mono text-success-fg">1. Inconsciente / Problema</div>
+              <p>Publica diagnósticos cotidianos sobre el dolor que sufre tu audiencia (o pregunta en grupos abiertos qué es lo que más les frena hoy).</p>
             </div>
-            <select id="hook-filter" onchange="renderHooks()" class="h-8 rounded-lg bg-field border px-2.5 text-ui-xs text-fg no-print">
-              <option value="all">Todos los 50 ganchos</option>
-              <option value="problema">1. Conciencia del Problema (1–10)</option>
-              <option value="error">2. Errores Comunes y Mitos (11–20)</option>
-              <option value="proceso">3. Proceso Paso a Paso (21–30)</option>
-              <option value="contraste">4. Contraste y Verdades Incómodas (31–40)</option>
-              <option value="venta">5. Prueba de Interés y Venta Suave (41–50)</option>
-            </select>
+            <div class="bg-field p-3.5 rounded-xl border space-y-1">
+              <div class="font-mono text-success-fg">2. Solución / Producto</div>
+              <p>Muestra el proceso paso a paso de cómo tú lo resuelves sin complicarte y comenta que estás empaquetándolo en un recurso práctico.</p>
+            </div>
+            <div class="bg-field p-3.5 rounded-xl border space-y-1">
+              <div class="font-mono text-success-fg">3. Más Consciente (Cierre)</div>
+              <p>Invita a las primeras 10 personas interesadas a obtener acceso fundador antes de abrirlo al público general.</p>
+            </div>
           </div>
-          <div id="hooks-list" class="grid grid-cols-1 gap-2 text-body-xs max-h-96 overflow-y-auto pr-1"></div>
         </div>
 
         <!-- Guía Paso a Paso: Pasarelas Internacionales de Cobro en Dólares -->
-        <div class="bg-subtle rounded-2xl p-5 border-2 border-success/30 space-y-4">
+        <div class="bg-subtle rounded-2xl p-5 border-2 border-brandGreenDeep/25 space-y-4">
           <div class="space-y-1">
-            <span class="font-mono text-ui-xs text-success-fg uppercase">🌍 Radar de Plataformas Globales · Cobro Internacional</span>
+            <span class="font-mono text-ui-xs text-success-fg uppercase">🌍 Plataformas Globales · Cobro Internacional en USD</span>
             <div class="text-ui-md text-fg">Cómo configurar tu pasarela para cobrar en dólares desde cualquier país (Tarjeta y PayPal)</div>
             <p class="text-body-xs text-fg-muted">
               No necesitas abrir una empresa en EE. UU. ni pagar mensualidades para vender a clientes de todo el mundo. Estas plataformas actúan como comerciante registrado, procesan tarjetas y PayPal en USD y te transfieren tus ganancias:
@@ -657,42 +757,42 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-body-xs">
             <div class="bg-field p-4 rounded-xl border space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-ui-sm text-fg">1. Payhip (Ideal para empezar)</span>
-                <span class="font-mono text-success-fg bg-success-subtle px-2 py-0.5 rounded-full">$0/mes</span>
+                <span class="text-ui-sm text-fg">1. Payhip (Ideal inicio)</span>
+                <span class="font-mono text-success-fg bg-success-subtle px-2 py-0.5 rounded-pill">$0/mes</span>
               </div>
               <p class="text-fg-muted"><strong>Comisión:</strong> 5% por venta (solo pagas si vendes).</p>
               <ol class="list-decimal pl-4 space-y-1 text-fg-muted">
                 <li>Crea tu cuenta gratis en <span class="font-mono text-fg">payhip.com</span>.</li>
-                <li>Ve a <em>Account → Settings → Payment Details</em> y conecta tu cuenta de <strong>PayPal</strong> o <strong>Stripe</strong>.</li>
-                <li>Haz clic en <em>Products → Add New Product → Digital Product</em>, sube tu PDF/archivo o pega el enlace de tu plantilla Notion/Mini-App y fija el precio en <strong>USD</strong>.</li>
+                <li>Ve a <em>Account → Settings → Payment Details</em> y conecta <strong>PayPal</strong> o <strong>Stripe</strong>.</li>
+                <li>En <em>Products → Add New Product → Digital Product</em> sube tu archivo o enlace y fija el precio en <strong>USD</strong>.</li>
                 <li>Copia tu enlace directo de pago y compártelo.</li>
               </ol>
             </div>
 
             <div class="bg-field p-4 rounded-xl border space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-ui-sm text-fg">2. Gumroad (Tráfico orgánico)</span>
-                <span class="font-mono text-success-fg bg-success-subtle px-2 py-0.5 rounded-full">$0/mes</span>
+                <span class="text-ui-sm text-fg">2. Gumroad (Orgánico)</span>
+                <span class="font-mono text-success-fg bg-success-subtle px-2 py-0.5 rounded-pill">$0/mes</span>
               </div>
               <p class="text-fg-muted"><strong>Comisión:</strong> 10% plana por transacción.</p>
               <ol class="list-decimal pl-4 space-y-1 text-fg-muted">
                 <li>Regístrate en <span class="font-mono text-fg">gumroad.com</span> con tu correo.</li>
-                <li>En <em>Settings → Payments</em> configura tu cuenta bancaria local (disponible en la mayoría de países de LATAM y España) o PayPal para recibir retiros semanales en USD.</li>
-                <li>Crea tu producto en <em>Products → New Product</em>, añade portada, descripción y el archivo o clave de acceso.</li>
+                <li>En <em>Settings → Payments</em> configura tu cuenta bancaria local o PayPal para recibir retiros semanales en USD.</li>
+                <li>Crea tu producto en <em>Products → New Product</em>, añade portada, descripción y entrega.</li>
                 <li>Publica y usa tu link corto en tu biografía.</li>
               </ol>
             </div>
 
             <div class="bg-field p-4 rounded-xl border space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-ui-sm text-fg">3. Whop (Activos + Comunidad)</span>
-                <span class="font-mono text-success-fg bg-success-subtle px-2 py-0.5 rounded-full">~3%</span>
+                <span class="text-ui-sm text-fg">3. Whop (Activos + Club)</span>
+                <span class="font-mono text-success-fg bg-success-subtle px-2 py-0.5 rounded-pill">~3%</span>
               </div>
               <p class="text-fg-muted"><strong>Comisión:</strong> Desde ~3% + procesamiento.</p>
               <ol class="list-decimal pl-4 space-y-1 text-fg-muted">
                 <li>Abre tu tienda en <span class="font-mono text-fg">whop.com</span> sin costo inicial.</li>
-                <li>Activa los módulos que entregarás tras el pago (archivos descargables, enlaces privados o chat de alumnos).</li>
-                <li>Conecta tu método de retiro (transferencia internacional o billetera compatible) en el panel de pagos.</li>
+                <li>Activa los módulos que entregarás tras el pago (archivos, enlaces privados o chat de alumnos).</li>
+                <li>Conecta tu método de retiro internacional en el panel de pagos.</li>
                 <li>Comparte tu página de checkout optimizada para móvil.</li>
               </ol>
             </div>
@@ -704,56 +804,77 @@
         </div>
 
         <div class="pt-2 flex items-center justify-between gap-3 no-print">
-          <button type="button" onclick="goToStep(5)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
-          <button type="button" onclick="goToStep(7)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
-            Listo · Continuar al Paso 7 (Lanzar y 200 Ideas) →
+          <button type="button" onclick="goToStep(5)" class="h-10 px-4 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Anterior</button>
+          <button type="button" onclick="goToStep(7)" class="h-10 px-5 rounded-pill bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
+            Listo · Continuar al Módulo 07 →
           </button>
         </div>
       </section>
 
-      <!-- FASE 6 + BONO 200 IDEAS (PASO 7) -->
-      <div data-step="7" class="step-block space-y-8">
-        <section id="fase-6" class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-          <div class="rounded-2xl bg-success-subtle border border-success/30 px-4 py-3 flex items-center justify-between gap-3">
-            <span class="font-mono text-ui-xs text-success-fg uppercase">▶ PASO 7 DE 7 — TU ACCIÓN: MARCA TU CHECKLIST DIARIA Y REGISTRA TUS VENTAS</span>
-          </div>
-          <div class="space-y-1.5">
-            <span class="font-mono text-ui-xs text-fg-muted uppercase">Fase 06 · Hoja de Ruta 7 Días, Sprint 30d y Tablero $1,000 USD</span>
-            <h2 class="text-heading-4 text-fg">Ejecuta sin dispersarte y mide tu avance real</h2>
-          </div>
+      <!-- MÓDULO 07: SPRINT DE EJECUCIÓN 7D + RUTA 30D + TABLERO $1,000 USD -->
+      <section id="fase-6" data-step="7" class="step-block bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border space-y-6">
+        <div class="rounded-2xl bg-success-subtle border border-brandGreenDeep/25 px-4 py-3 flex items-center justify-between gap-3">
+          <span class="font-mono text-ui-xs text-success-fg uppercase">▶ MÓDULO 07 DE 07 — ACCIÓN: COMPLETA TU SPRINT DE 7 DÍAS Y MIDE TUS VENTAS</span>
+        </div>
+        <div class="space-y-1.5">
+          <span class="font-mono text-ui-xs text-success-fg uppercase">Módulo 07 · Sprint de Ejecución: 7 Días + Ruta 30d + Tablero $1,000 USD</span>
+          <h2 class="text-heading-4 text-fg">Ejecuta sin dispersarte y mide tu avance real</h2>
+        </div>
 
-          <!-- Tablero Interactivo $1K -->
-          <div class="bg-subtle rounded-2xl p-5 border-2 border-primary/15 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="text-ui-sm text-fg">⭐️ Tablero Interactivo hacia tus Primeros $1,000 USD</div>
-                <p class="text-body-xs text-fg-muted">Registra cuántas unidades llevas vendidas para visualizar tu progreso.</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <label for="tracker-sales" class="text-ui-xs text-fg-muted">Ventas logradas:</label>
-                <input id="tracker-sales" type="number" min="0" max="1000" value="0" oninput="updateROI(); saveState();" class="w-20 h-9 rounded-lg bg-field border px-2.5 text-right font-mono text-ui-sm text-fg" />
-              </div>
+        <!-- Tablero Interactivo $1K -->
+        <div class="bg-subtle rounded-2xl p-5 border-2 border-primary/15 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-ui-sm text-fg">⭐️ Tablero Interactivo hacia tus Primeros $1,000 USD</div>
+              <p class="text-body-xs text-fg-muted">Registra cuántas unidades llevas vendidas para visualizar tu progreso acumulado.</p>
             </div>
-            <div class="w-full h-3 rounded-full bg-field border overflow-hidden">
-              <div id="tracker-bar" class="h-full bg-success transition-all duration-300" style="width: 0%"></div>
+            <div class="flex items-center gap-2">
+              <label for="tracker-sales" class="text-ui-xs text-fg-muted">Ventas logradas:</label>
+              <input id="tracker-sales" type="number" min="0" max="1000" value="0" oninput="updateROI(); saveState();" class="w-20 h-9 rounded-lg bg-field border px-2.5 text-right font-mono text-ui-sm text-fg" />
             </div>
-            <div id="tracker-status" class="text-body-xs font-mono text-fg-muted">$0 USD acumulados de $1,000 USD (0%)</div>
           </div>
-
-          <!-- Checklist de 7 Días -->
-          <div class="bg-subtle rounded-2xl p-5 border space-y-3">
-            <div class="text-ui-sm text-fg">🗓️ Checklist de Lanzamiento en 7 Días (y repetición en Sprint de 30 Días)</div>
-            <div id="tasks-list" class="space-y-2 text-body-sm"></div>
+          <div class="w-full h-3 rounded-full bg-field border overflow-hidden">
+            <div id="tracker-bar" class="h-full bg-brandGreenDeep transition-all duration-300" style="width: 0%"></div>
           </div>
-        </section>
+          <div id="tracker-status" class="text-body-xs font-mono text-fg-muted">$0 USD acumulados de $1,000 USD (0%)</div>
+        </div>
 
-        <!-- BONO: 200 IDEAS DE ACTIVOS DIGITALES -->
-        <section id="bono-200" class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-success/30 space-y-6">
+        <!-- Checklist de 7 Días + Sprint 30 Días -->
+        <div class="bg-subtle rounded-2xl p-5 border space-y-3">
+          <div class="text-ui-sm text-fg">🗓️ Hoja de Ruta Diaria: 7 Días de Lanzamiento + Repetición en Sprint de 30 Días</div>
+          <div id="tasks-list" class="space-y-2 text-body-sm"></div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 no-print">
+          <button type="button" onclick="goToStep(6)" class="h-10 px-4 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Anterior</button>
+          <a href="#seccion-bonos" class="h-10 px-5 rounded-pill bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm inline-flex items-center gap-1.5">
+            <span>Explorar tus 3 Bonos de Ejecución ↓</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECCIÓN INDEPENDIENTE: 3 BONOS DE EJECUCIÓN INMEDIATA -->
+      <div id="seccion-bonos" class="pt-4 space-y-8">
+        <div class="bg-success-subtle rounded-3xl p-6 sm:p-8 border border-brandGreenDeep/25 space-y-2">
+          <span class="font-mono text-ui-xs text-success-fg uppercase">★ 3 Bonos de Ejecución Inmediata Incluidos (Siempre Disponibles)</span>
+          <h2 class="text-heading-4 text-fg">Tus 3 herramientas listas para copiar, pegar y acelerar tus ventas</h2>
+          <p class="text-body-sm text-fg-muted">
+            Estos 3 bonos permanecen abiertos debajo de los 7 módulos para que puedas consultarlos en cualquier momento sin perder el hilo de tu avance:
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2 no-print">
+            <a href="#bono-1" class="h-8 px-3.5 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover inline-flex items-center">★ Bono 1 · 200 Activos Digitales</a>
+            <a href="#bono-2" class="h-8 px-3.5 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover inline-flex items-center">★ Bono 2 · Bóveda de DMs y Seguimientos</a>
+            <a href="#bono-3" class="h-8 px-3.5 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover inline-flex items-center">★ Bono 3 · 50 Ganchos Orgánicos</a>
+          </div>
+        </div>
+
+        <!-- BONO 1: DIRECTORIO BUSCABLE DE 200 ACTIVOS DIGITALES -->
+        <section id="bono-1" class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-brandGreenDeep/25 space-y-6">
           <div class="space-y-3">
             <div class="space-y-1.5">
-              <span class="font-mono text-ui-xs text-success-fg uppercase">★ Bono Exclusivo · Directorio Completo de 200 Ideas</span>
-              <h2 class="text-heading-4 text-fg">200 ideas de activos digitales para lanzar tu siguiente producto</h2>
-              <p class="text-body-md text-fg-muted">Filtra por categoría o busca una palabra clave (ej. <em>Notion, Canva, mini-app, finanzas, fitness, cocina, IA</em>). Al hacer clic en <strong>“Usar”</strong>, la idea se carga directo en el Paso 3:</p>
+              <span class="font-mono text-ui-xs text-success-fg uppercase">★ Bono 1 · Valor $27 USD (Incluido Gratis)</span>
+              <h3 class="text-heading-4 text-fg">Directorio Buscable de 200 Activos Digitales Rentables en 10 Categorías</h3>
+              <p class="text-body-md text-fg-muted">Filtra por categoría o busca una palabra clave. Al hacer clic en <strong>“Usar”</strong>, la idea se carga directo en tu Módulo 03:</p>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-2.5 no-print">
@@ -776,17 +897,104 @@
           </div>
 
           <div id="ideas-200-container" class="space-y-4"></div>
+        </section>
 
-          <div class="pt-2 flex items-center justify-between gap-3 no-print">
-            <button type="button" onclick="goToStep(6)" class="h-10 px-4 rounded-button bg-control text-fg shadow-button text-ui-xs cursor-pointer">← Paso anterior</button>
-            <button type="button" onclick="goToStep(1)" class="h-10 px-5 rounded-button bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover text-ui-sm cursor-pointer">
-              ↻ Crear un nuevo activo desde el Paso 1
-            </button>
+        <!-- BONO 2: BÓVEDA DE MENSAJES DIRECTOS Y SEGUIMIENTOS -->
+        <section id="bono-2" class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-brandGreenDeep/25 space-y-5">
+          <div class="space-y-1.5">
+            <span class="font-mono text-ui-xs text-success-fg uppercase">★ Bono 2 · Valor $19 USD (Incluido Gratis)</span>
+            <h3 class="text-heading-4 text-fg">Bóveda de Mensajes Directos, WhatsApp y Seguimientos sin Sonar Desesperado</h3>
+            <p class="text-body-md text-fg-muted">9 guiones cortos y naturales listos para copiar y pegar en DMs (Instagram, Facebook, LinkedIn, X) y WhatsApp para validar tu idea y cerrar tus primeras ventas sin sonar comercial.</p>
           </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-body-xs">
+            <div class="bg-subtle p-4 rounded-2xl border space-y-2.5">
+              <div class="font-mono text-success-fg">1. Apertura de Validación (DM / Grupos Abiertos)</div>
+              <p class="text-fg">“Hola [Nombre], vi tu comentario sobre [problema]. Estoy armando una guía/plantilla práctica para resolver exactamente eso en menos tiempo. ¿Qué es lo que más se te complica hoy de [tema]?”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Hola [Nombre], vi tu comentario sobre [problema]. Estoy armando una guía/plantilla práctica para resolver exactamente eso en menos tiempo. ¿Qué es lo que más se te complica hoy de [tema]?')" class="h-8 px-3 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover cursor-pointer no-print">Copiar guion</button>
+            </div>
+            <div class="bg-subtle p-4 rounded-2xl border space-y-2.5">
+              <div class="font-mono text-success-fg">2. Respuesta a Palabra Clave en Post o Historia</div>
+              <p class="text-fg">“¡Hola [Nombre]! Vi que comentaste en mi publicación sobre [tema]. Antes de pasarte el enlace, cuéntame rápido: ¿en qué etapa estás ahora mismo con [problema] para ver si de verdad te sirve?”</p>
+              <button type="button" onclick="copyTextDirect(this, '¡Hola [Nombre]! Vi que comentaste en mi publicación sobre [tema]. Antes de pasarte el enlace, cuéntame rápido: ¿en qué etapa estás ahora mismo con [problema] para ver si de verdad te sirve?')" class="h-8 px-3 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover cursor-pointer no-print">Copiar guion</button>
+            </div>
+            <div class="bg-subtle p-4 rounded-2xl border space-y-2.5">
+              <div class="font-mono text-success-fg">3. Diagnóstico Corto de 2 Preguntas (WhatsApp / DM)</div>
+              <p class="text-fg">“Tiene todo el sentido, a la mayoría le frena justo eso. Si tuvieras una plantilla/guía paso a paso que te resuelva [resultado] sin complicarte, ¿qué sería lo primero que te gustaría lograr esta semana?”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Tiene todo el sentido, a la mayoría le frena justo eso. Si tuvieras una plantilla/guía paso a paso que te resuelva [resultado] sin complicarte, ¿qué sería lo primero que te gustaría lograr esta semana?')" class="h-8 px-3 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover cursor-pointer no-print">Copiar guion</button>
+            </div>
+            <div class="bg-subtle p-4 rounded-2xl border space-y-2.5">
+              <div class="font-mono text-success-fg">4. Oferta Fundador (Tras recibir respuesta)</div>
+              <p class="text-fg">“Justo por eso lo estoy creando. Esta semana libero las primeras 10 copias a precio fundador ($[Precio] USD) para quienes me den su opinión real al usarlo. ¿Te paso el enlace cuando esté listo el viernes?”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Justo por eso lo estoy creando. Esta semana libero las primeras 10 copias a precio fundador ($[Precio] USD) para quienes me den su opinión real al usarlo. ¿Te paso el enlace cuando esté listo el viernes?')" class="h-8 px-3 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover cursor-pointer no-print">Copiar guion</button>
+            </div>
+            <div class="bg-subtle p-4 rounded-2xl border space-y-2.5">
+              <div class="font-mono text-success-fg">5. Entrega de Enlace Directo (Sin presión)</div>
+              <p class="text-fg">“Aquí tienes el acceso directo a [Nombre del Activo]: [Enlace]. Entra con calma, revisa todo lo que incluye y si tienes cualquier duda antes de entrar me escribes por aquí mismo.”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Aquí tienes el acceso directo a [Nombre del Activo]: [Enlace]. Entra con calma, revisa todo lo que incluye y si tienes cualquier duda antes de entrar me escribes por aquí mismo.')" class="h-8 px-3 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover cursor-pointer no-print">Copiar guion</button>
+            </div>
+            <div class="bg-subtle p-4 rounded-2xl border space-y-2.5">
+              <div class="font-mono text-success-fg">6. Seguimiento Suave a las 24–48 Horas</div>
+              <p class="text-fg">“Hola [Nombre], ¿pudiste darle un vistazo al enlace que te pasé ayer? Te pregunto porque me quedan 2 lugares con el precio fundador antes de dejarlo en su tarifa normal.”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Hola [Nombre], ¿pudiste darle un vistazo al enlace que te pasé ayer? Te pregunto porque me quedan 2 lugares con el precio fundador antes de dejarlo en su tarifa normal.')" class="h-8 px-3 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover cursor-pointer no-print">Copiar guion</button>
+            </div>
+            <div class="bg-subtle p-4 rounded-2xl border space-y-2.5">
+              <div class="font-mono text-success-fg">7. Respuesta Natural a “No tengo tiempo ahora”</div>
+              <p class="text-fg">“Te entiendo perfecto, justo por eso lo diseñé en bloques cortos de 20 minutos para que no te quite tiempo, sino que te lo ahorre desde el primer día. Cuando quieras retomarlo aquí sigue disponible.”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Te entiendo perfecto, justo por eso lo diseñé en bloques cortos de 20 minutos para que no te quite tiempo, sino que te lo ahorre desde el primer día. Cuando quieras retomarlo aquí sigue disponible.')" class="h-8 px-3 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover cursor-pointer no-print">Copiar guion</button>
+            </div>
+            <div class="bg-subtle p-4 rounded-2xl border space-y-2.5">
+              <div class="font-mono text-success-fg">8. Cierre Suave de Últimas Horas</div>
+              <p class="text-fg">“Hola [Nombre], paso rápido por aquí porque hoy cierro el acceso fundador de [Nombre del Activo] antes de pasarlo a su precio regular. Te dejo el link por si aún quieres aprovecharlo: [Enlace]”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Hola [Nombre], paso rápido por aquí porque hoy cierro el acceso fundador de [Nombre del Activo] antes de pasarlo a su precio regular. Te dejo el link por si aún quieres aprovecharlo: [Enlace]')" class="h-8 px-3 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover cursor-pointer no-print">Copiar guion</button>
+            </div>
+            <div class="bg-subtle p-4 rounded-2xl border space-y-2.5 md:col-span-2">
+              <div class="font-mono text-success-fg">9. Mensaje Post-Venta en WhatsApp / DM para Pedir Testimonio Real</div>
+              <p class="text-fg">“Hola [Nombre], ¿pudiste abrir [Nombre del Activo]? Si ya probaste la primera parte, cuéntame en 2 líneas qué fue lo que más te sirvió o te dio claridad para seguir mejorándolo.”</p>
+              <button type="button" onclick="copyTextDirect(this, 'Hola [Nombre], ¿pudiste abrir [Nombre del Activo]? Si ya probaste la primera parte, cuéntame en 2 líneas qué fue lo que más te sirvió o te dio claridad para seguir mejorándolo.')" class="h-8 px-3 rounded-pill bg-surface border text-ui-xs text-fg hover:bg-hover cursor-pointer no-print">Copiar guion</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- BONO 3: KIT DE CONTENIDOS Y 50 GANCHOS ORGÁNICOS -->
+        <section id="bono-3" class="bg-surface rounded-3xl p-6 sm:p-8 shadow-sm border border-brandGreenDeep/25 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="font-mono text-ui-xs text-success-fg uppercase">★ Bono 3 · Valor $19 USD (Incluido Gratis)</span>
+              <h3 class="text-heading-4 text-fg">Kit de Contenidos y 50 Ganchos Orgánicos</h3>
+              <p class="text-body-sm text-fg-muted">Filtra por etapa del Embudo de Conciencia y reemplaza los corchetes con tu tema para vender sin sonar comercial.</p>
+            </div>
+            <select id="hook-filter" onchange="renderHooks()" class="h-9 rounded-xl bg-field border px-3 text-ui-xs text-fg shrink-0 no-print">
+              <option value="all">Todos los 50 ganchos</option>
+              <option value="problema">1. Conciencia del Problema (1–10)</option>
+              <option value="error">2. Errores Comunes y Mitos (11–20)</option>
+              <option value="proceso">3. Proceso Paso a Paso (21–30)</option>
+              <option value="contraste">4. Contraste y Verdades Incómodas (31–40)</option>
+              <option value="venta">5. Prueba de Interés y Venta Suave (41–50)</option>
+            </select>
+          </div>
+          <div id="hooks-list" class="grid grid-cols-1 gap-2 text-body-xs max-h-96 overflow-y-auto pr-1"></div>
         </section>
       </div>
 
     </main>
+
+    <!-- Footer minimalista con branding Propiedad Digital -->
+    <footer class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-10 border-t space-y-4 overflow-hidden no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-body-xs text-fg-muted">
+        <div class="flex items-center gap-2">
+          <span class="tracking-tight text-sm text-fg"><span class="font-bold">Propiedad</span><span class="font-light ml-1">Digital</span></span>
+          <span>·</span>
+          <span>Sistema Operativo + 3 Bonos de Ejecución</span>
+        </div>
+        <button type="button" onclick="goToStep(1)" class="text-ui-xs text-success-fg hover:underline text-left sm:text-right cursor-pointer">
+          ↻ Iniciar un nuevo activo desde el Módulo 01
+        </button>
+      </div>
+      <div class="text-center">
+        <div class="watermark-brand whitespace-nowrap"><span class="font-bold">Propiedad</span><span class="font-light ml-1.5">Digital</span></div>
+      </div>
+    </footer>
   </div>
 
   <script>
@@ -798,13 +1006,13 @@
     let viewMode = 'guided';
 
     const stepDescriptions = {
-      1: 'Estás en el <strong>Paso 1 de 7</strong> · Empieza llenando qué sabes hacer y a quién vas a ayudar.',
-      2: 'Estás en el <strong>Paso 2 de 7</strong> · Elige el nombre de tu marca y tu canal principal de contacto.',
-      3: 'Estás en el <strong>Paso 3 de 7</strong> · Define el formato (Canva, Notion o Mini-App), la promesa y el precio.',
-      4: 'Estás en el <strong>Paso 4 de 7</strong> · Elige un título y subtítulo claro para tu activo digital.',
-      5: 'Estás en el <strong>Paso 5 de 7</strong> · Copia el Prompt 1 y pégalo en ChatGPT, Claude o Gemini.',
-      6: 'Estás en el <strong>Paso 6 de 7</strong> · Publica 1 gancho orgánico y envía tus primeros mensajes de validación.',
-      7: 'Estás en el <strong>Paso 7 de 7</strong> · Completa tu checklist de 7 días, registra ventas o explora las 200 ideas.'
+      1: 'Estás en el <strong>Módulo 01 de 07</strong> · Empieza llenando qué sabes hacer y a quién vas a ayudar.',
+      2: 'Estás en el <strong>Módulo 02 de 07</strong> · Elige el nombre de tu marca y tu canal principal de contacto.',
+      3: 'Estás en el <strong>Módulo 03 de 07</strong> · Define el formato, la promesa y tu Ecuación de $1,000 USD.',
+      4: 'Estás en el <strong>Módulo 04 de 07</strong> · Elige un título y subtítulo claro en el Laboratorio.',
+      5: 'Estás en el <strong>Módulo 05 de 07</strong> · Copia el Prompt 1 y pégalo en ChatGPT, Claude o Gemini.',
+      6: 'Estás en el <strong>Módulo 06 de 07</strong> · Valida por Embudo de Conciencia y configura tu cobro en USD.',
+      7: 'Estás en el <strong>Módulo 07 de 07</strong> · Completa tu Sprint de 7 días y registra tus ventas en el Tablero.'
     };
 
     function setViewMode(mode) {
@@ -813,11 +1021,11 @@
       const btnAll = document.getElementById('btn-mode-all');
       if (btnGuided && btnAll) {
         if (mode === 'guided') {
-          btnGuided.className = 'h-8 px-3 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer';
-          btnAll.className = 'h-8 px-3 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer';
+          btnGuided.className = 'h-8 px-3 rounded-pill bg-primary text-primary-foreground text-ui-xs cursor-pointer';
+          btnAll.className = 'h-8 px-3 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer';
         } else {
-          btnAll.className = 'h-8 px-3 rounded-button-sm bg-primary text-primary-foreground text-ui-xs cursor-pointer';
-          btnGuided.className = 'h-8 px-3 rounded-button-sm bg-control text-fg shadow-button text-ui-xs cursor-pointer';
+          btnAll.className = 'h-8 px-3 rounded-pill bg-primary text-primary-foreground text-ui-xs cursor-pointer';
+          btnGuided.className = 'h-8 px-3 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer';
         }
       }
       applyStepVisibility(false);
@@ -835,6 +1043,17 @@
           block.classList.remove('hidden');
         } else {
           block.classList.add('hidden');
+        }
+      });
+
+      document.querySelectorAll('.step-nav-btn').forEach(btn => {
+        const s = parseInt(btn.getAttribute('data-step-nav'), 10);
+        if (s === currentStep) {
+          btn.className = 'step-nav-btn h-7 px-2.5 rounded-pill bg-primary text-primary-foreground text-ui-xs cursor-pointer';
+        } else if (s < currentStep) {
+          btn.className = 'step-nav-btn h-7 px-2.5 rounded-pill bg-success-subtle text-success-fg border border-brandGreenDeep/25 text-ui-xs cursor-pointer';
+        } else {
+          btn.className = 'step-nav-btn h-7 px-2.5 rounded-pill bg-control text-fg shadow-button text-ui-xs cursor-pointer';
         }
       });
 
